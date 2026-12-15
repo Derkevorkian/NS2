@@ -3015,8 +3015,10 @@ button {
 }
 
 /* ==========================================================================
-   Motif du drapeau de l'Artsakh : bande blanche en escalier (chevron
-   pointant vers la gauche) sur le bord droit de la section grise des dons
+   Motif du drapeau de l'Artsakh : l'« escalier » blanc officiel
+   (9 rangées de 1/9 de la hauteur, marches de 2 x 1 décalées d'une unité,
+   pointe vers la hampe), sans déformation, sur le bord droit de la section
+   grise des dons
    ========================================================================== */
 [data-theme="seround"] .support-section {
   position: relative;
@@ -3026,13 +3028,13 @@ button {
 [data-theme="seround"] .support-section::after {
   content: "";
   position: absolute;
-  top: 0;
+  top: 50%;
   right: 0;
-  bottom: 0;
   /* Reste dans la marge à droite du contenu, sans le recouvrir */
-  width: clamp(14px, calc((100vw - var(--container-max)) / 2 + var(--gutter) - 8px), 150px);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M74.0 0.0 L74.0 12.5 L65.8 12.5 L65.8 25.0 L57.5 25.0 L57.5 37.5 L49.2 37.5 L49.2 50.0 L41.0 50.0 L41.0 62.5 L32.8 62.5 L32.8 75.0 L24.5 75.0 L24.5 87.5 L16.2 87.5 L16.2 100.0 L16.2 112.5 L24.5 112.5 L24.5 125.0 L32.8 125.0 L32.8 137.5 L41.0 137.5 L41.0 150.0 L49.2 150.0 L49.2 162.5 L57.5 162.5 L57.5 175.0 L65.8 175.0 L65.8 187.5 L74.0 187.5 L74.0 200.0 L100.0 200.0 L100.0 187.5 L91.8 187.5 L91.8 175.0 L83.5 175.0 L83.5 162.5 L75.2 162.5 L75.2 150.0 L67.0 150.0 L67.0 137.5 L58.8 137.5 L58.8 125.0 L50.5 125.0 L50.5 112.5 L42.2 112.5 L42.2 100.0 L42.2 87.5 L50.5 87.5 L50.5 75.0 L58.8 75.0 L58.8 62.5 L67.0 62.5 L67.0 50.0 L75.2 50.0 L75.2 37.5 L83.5 37.5 L83.5 25.0 L91.8 25.0 L91.8 12.5 L100.0 12.5 L100.0 0.0Z'/%3E%3C/svg%3E") no-repeat right center / 100% 100%;
-  opacity: 0.92;
+  width: clamp(56px, calc((100vw - var(--container-max)) / 2 + var(--gutter) - 8px), 160px);
+  aspect-ratio: 6 / 9;
+  transform: translateY(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 9' shape-rendering='crispEdges'%3E%3Cg fill='%23ffffff'%3E%3Crect x='4' y='0' width='2' height='1.02'/%3E%3Crect x='3' y='1' width='2' height='1.02'/%3E%3Crect x='2' y='2' width='2' height='1.02'/%3E%3Crect x='1' y='3' width='2' height='1.02'/%3E%3Crect x='0' y='4' width='2' height='1.02'/%3E%3Crect x='1' y='5' width='2' height='1.02'/%3E%3Crect x='2' y='6' width='2' height='1.02'/%3E%3Crect x='3' y='7' width='2' height='1.02'/%3E%3Crect x='4' y='8' width='2' height='1.02'/%3E%3C/g%3E%3C/svg%3E") no-repeat right center / 100% 100%;
   pointer-events: none;
   z-index: 0;
 }
@@ -3042,16 +3044,11 @@ button {
   z-index: 1;
 }
 
-/* Sur mobile, la marge est trop étroite : la bande descend du haut de la section */
-@media (max-width: 719px) {
+/* Sur mobile, le motif se place en haut à droite, au-dessus du titre */
+@media (max-width: 959px) {
   [data-theme="seround"] .support-section::after {
     top: 0;
-    left: 0;
-    right: 0;
-    bottom: auto;
-    width: auto;
-    height: 46px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0.0 26.0 L12.5 26.0 L12.5 34.2 L25.0 34.2 L25.0 42.5 L37.5 42.5 L37.5 50.8 L50.0 50.8 L50.0 59.0 L62.5 59.0 L62.5 67.2 L75.0 67.2 L75.0 75.5 L87.5 75.5 L87.5 83.8 L100.0 83.8 L112.5 83.8 L112.5 75.5 L125.0 75.5 L125.0 67.2 L137.5 67.2 L137.5 59.0 L150.0 59.0 L150.0 50.8 L162.5 50.8 L162.5 42.5 L175.0 42.5 L175.0 34.2 L187.5 34.2 L187.5 26.0 L200.0 26.0 L200.0 0.0 L187.5 0.0 L187.5 8.2 L175.0 8.2 L175.0 16.5 L162.5 16.5 L162.5 24.8 L150.0 24.8 L150.0 33.0 L137.5 33.0 L137.5 41.2 L125.0 41.2 L125.0 49.5 L112.5 49.5 L112.5 57.8 L100.0 57.8 L87.5 57.8 L87.5 49.5 L75.0 49.5 L75.0 41.2 L62.5 41.2 L62.5 33.0 L50.0 33.0 L50.0 24.8 L37.5 24.8 L37.5 16.5 L25.0 16.5 L25.0 8.2 L12.5 8.2 L12.5 0.0 L0.0 0.0Z'/%3E%3C/svg%3E");
-    background-position: center top;
+    width: 52px;
+    transform: none;
   }
 }
