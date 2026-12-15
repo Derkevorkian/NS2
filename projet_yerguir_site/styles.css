@@ -3013,3 +3013,93 @@ button {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Motif du drapeau de l'Artsakh : l'« escalier » blanc officiel
+   (9 rangées de 1/9 de la hauteur, marches de 2 x 1 décalées d'une unité,
+   pointe vers la hampe), toujours sans déformation (rapport 6 / 9).
+   Disposition choisie par meta.artsakh dans data.js, ou ?artsakh= pour comparer.
+   ========================================================================== */
+[data-theme="seround"] {
+  --artsakh-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 9' shape-rendering='crispEdges'%3E%3Cg fill='%23ffffff'%3E%3Crect x='4' y='0' width='2' height='1.02'/%3E%3Crect x='3' y='1' width='2' height='1.02'/%3E%3Crect x='2' y='2' width='2' height='1.02'/%3E%3Crect x='1' y='3' width='2' height='1.02'/%3E%3Crect x='0' y='4' width='2' height='1.02'/%3E%3Crect x='1' y='5' width='2' height='1.02'/%3E%3Crect x='2' y='6' width='2' height='1.02'/%3E%3Crect x='3' y='7' width='2' height='1.02'/%3E%3Crect x='4' y='8' width='2' height='1.02'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+[data-theme="seround"] .support-section {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-theme="seround"] .support-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Filigrane : grand motif très pâle qui passe sous le simulateur,
+   la pointe ressort entre le texte et le simulateur */
+[data-theme="seround"][data-artsakh="filigrane"] .support-section::after,
+[data-theme="seround"][data-artsakh="voile"] .support-section::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: calc(50vw + 64px);
+  aspect-ratio: 6 / 9;
+  transform: translateY(-50%);
+  background: var(--artsakh-motif) no-repeat center / 100% 100%;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Voile : même disposition, un peu plus visible */
+[data-theme="seround"][data-artsakh="voile"] .support-section::after {
+  opacity: 0.2;
+}
+
+/* Ornement : petit motif devant « 02 · Soutenir » */
+[data-theme="seround"][data-artsakh="ornement"] #support-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  aspect-ratio: 6 / 9;
+  margin-right: 12px;
+  vertical-align: -9px;
+  background: var(--artsakh-motif) no-repeat center / 100% 100%;
+}
+
+@media (max-width: 959px) {
+  [data-theme="seround"][data-artsakh="filigrane"] .support-section::after,
+  [data-theme="seround"][data-artsakh="voile"] .support-section::after {
+    top: auto;
+    bottom: 4%;
+    width: auto;
+    height: min(52%, 140vw);
+    transform: none;
+  }
+}
+
+/* Voile : sur ordinateur, le simulateur passe à gauche et le texte à droite,
+   pour que le motif, collé au bord droit, se voie bien */
+@media (min-width: 960px) {
+  [data-theme="seround"][data-artsakh="voile"] .support-layout {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+  [data-theme="seround"][data-artsakh="voile"] .support-intro {
+    order: 2;
+  }
+  [data-theme="seround"][data-artsakh="voile"] #donate-simulator {
+    order: 1;
+  }
+  [data-theme="seround"][data-artsakh="voile"] .support-section::after {
+    width: calc(50vw - 40px);
+  }
+}
+
+/* Voile sur mobile : le motif se place derrière le texte, au-dessus du simulateur */
+@media (max-width: 959px) {
+  [data-theme="seround"][data-artsakh="voile"] .support-section::after {
+    top: 0;
+    bottom: auto;
+    height: min(40%, 130vw);
+  }
+}
