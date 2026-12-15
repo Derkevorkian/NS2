@@ -61,8 +61,8 @@
    ou tester dans le navigateur avec ?theme=seround | graphite | sable | armenie | tuf)
    -------------------------------------------------------------------------- */
 
-/* E · « Nor Seround » : blanc lumineux + rouge, bleu et orange du logo
-   Yerguir / Nor Seround (couleurs vives, anthracite doux pour le texte) */
+/* E · « Nor Seround » : blanc lumineux, rouge et orange du logo,
+   anthracite doux (moins foncé que le noir) pour les contrastes */
 [data-theme="seround"] {
   --paper: #fbfaf7;
   --paper-warm: #ffffff;
@@ -80,9 +80,9 @@
   --ochre-soft: #f5a04a;
   --ochre-ink: #a4520a;
   --ochre-tint: #fff0df;
-  --cobalt: #2b308e;
-  --blue: #2b308e;
-  --blue-soft: #e6e8f7;
+  /* « Noir » adouci : anthracite doux à la place du noir et du bleu */
+  --blue: #3b3c41;
+  --blue-soft: #ededeb;
   --line: rgba(38, 39, 43, 0.12);
   --line-strong: rgba(38, 39, 43, 0.22);
   --shadow-sm: 0 2px 6px -2px rgba(30, 32, 60, 0.1);
@@ -102,15 +102,15 @@
 [data-theme="seround"] .photo-placeholder {
   background:
     radial-gradient(circle at 20% 15%, rgba(232, 128, 31, 0.22), transparent 55%),
-    radial-gradient(circle at 85% 90%, rgba(43, 48, 142, 0.16), transparent 50%),
+    radial-gradient(circle at 85% 90%, rgba(208, 32, 42, 0.1), transparent 50%),
     #f1efea;
 }
 
-/* Section Dons en bleu Nor Seround */
+/* Section Dons en anthracite doux */
 [data-theme="seround"] .support-section {
   background:
-    radial-gradient(circle at 90% 10%, rgba(232, 128, 31, 0.28), transparent 40%),
-    radial-gradient(circle at 5% 95%, rgba(208, 32, 42, 0.3), transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(232, 128, 31, 0.18), transparent 40%),
+    radial-gradient(circle at 5% 95%, rgba(208, 32, 42, 0.2), transparent 45%),
     var(--blue);
   color: #fff;
 }
@@ -131,7 +131,7 @@
 }
 
 [data-theme="seround"] .support-section .cerfa-box p {
-  color: #dfe1f5;
+  color: #d9d9d6;
 }
 
 [data-theme="seround"] .support-section .cerfa-badge {
@@ -140,12 +140,11 @@
 }
 
 [data-theme="seround"] .donate-result {
-  background: #f6f6fb;
+  background: #f6f5f2;
 }
 
-[data-theme="seround"] .pillar-index,
-[data-theme="seround"] .spec-label {
-  color: var(--blue);
+[data-theme="seround"] .pillar-index {
+  color: var(--ochre);
 }
 
 [data-theme="seround"] .roadmap-box {
@@ -153,23 +152,19 @@
 }
 
 [data-theme="seround"] .status-pill {
-  background: var(--blue-soft);
-  color: var(--blue);
+  background: var(--ochre-tint);
+  color: var(--ochre-ink);
 }
 
 [data-theme="seround"] .pulse-dot {
   background-color: var(--ochre);
 }
 
-[data-theme="seround"] .stat-item:nth-child(2) .stat-value { color: var(--blue); }
-[data-theme="seround"] .stat-item:nth-child(3) .stat-value { color: var(--ochre); }
-[data-theme="seround"] .stat-item:nth-child(4) .stat-value { color: var(--blue); }
+[data-theme="seround"] .stat-item:nth-child(even) .stat-value { color: var(--ochre); }
 
-[data-theme="seround"] .meta-item:nth-child(2) { border-left-color: var(--blue); }
-[data-theme="seround"] .meta-item:nth-child(3) { border-left-color: var(--crimson); }
+[data-theme="seround"] .meta-item:nth-child(even) { border-left-color: var(--crimson); }
 
-[data-theme="seround"] .archive-card:nth-child(3n + 2) .archive-year-chip { color: var(--blue); }
-[data-theme="seround"] .archive-card:nth-child(3n + 3) .archive-year-chip { color: var(--ochre-ink); }
+[data-theme="seround"] .archive-card:nth-child(even) .archive-year-chip { color: var(--ochre-ink); }
 [data-theme="seround"] .archive-card.is-key .archive-year-chip { color: #fff; }
 
 [data-theme="seround"] .site-footer {
@@ -184,7 +179,7 @@
   left: 0;
   right: 0;
   height: 5px;
-  background: linear-gradient(90deg, var(--crimson) 0 33.3%, var(--blue) 33.3% 66.6%, var(--ochre) 66.6%);
+  background: linear-gradient(90deg, var(--crimson) 0 50%, var(--ochre) 50%);
 }
 
 /* D · « Graphite » : noir & blanc adouci (anthracite doux au lieu du noir),
