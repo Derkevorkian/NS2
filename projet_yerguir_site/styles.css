@@ -46,9 +46,9 @@
   --container-max: 1240px;
   --gutter: 20px;
   --header-h: 64px;
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --transition: 0.28s var(--ease);
 
@@ -195,6 +195,13 @@
 
 [data-accent="rouge"] .support-section .accent-crimson {
   color: #ff9ea2;
+}
+
+[data-accent="rouge"] .support-section {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(208, 32, 42, 0.16), transparent 40%),
+    radial-gradient(circle at 5% 95%, rgba(208, 32, 42, 0.18), transparent 45%),
+    var(--blue);
 }
 
 [data-accent="orange"] {
@@ -347,14 +354,14 @@
   padding: 6px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 999px;
 }
 
 .theme-picker a {
   flex-shrink: 0;
   white-space: nowrap;
   padding: 8px 12px;
-  border-radius: 2px;
+  border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--ink-muted);
@@ -541,7 +548,7 @@ button {
   gap: 10px;
   min-height: 44px;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius: 999px;
   font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -682,7 +689,7 @@ button {
   padding: 3px 9px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  border-radius: 2px;
+  border-radius: 999px;
   background-color: rgba(255, 253, 248, 0.75);
   color: var(--ink-muted);
   max-width: 100%;
@@ -731,7 +738,7 @@ button {
 .brand-emblem-wrap {
   width: 40px;
   height: 40px;
-  border-radius: 2px;
+  border-radius: 8px;
   background: #fff;
   padding: 3px;
   overflow: hidden;
@@ -818,7 +825,7 @@ button {
   padding: 12px 11px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 999px;
 }
 
 .menu-toggle span {
@@ -888,7 +895,7 @@ button {
   height: 44px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 999px;
   font-size: 1.6rem;
   line-height: 1;
 }
@@ -1001,7 +1008,7 @@ button {
   height: 56px;
   padding: 4px;
   background-color: #fff;
-  border-radius: 2px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1182,7 +1189,7 @@ button {
   padding: 20px 22px;
   border-left: 3px solid var(--crimson);
   background-color: var(--paper-warm);
-  border-radius: 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
 .editorial-quote p {
@@ -1217,7 +1224,7 @@ button {
 }
 
 .editorial-frame .photo-slot {
-  border-radius: 2px;
+  border-radius: 8px;
 }
 
 .frame-caption {
@@ -1254,7 +1261,7 @@ button {
   object-fit: contain;
   flex-shrink: 0;
   background: #fff;
-  border-radius: 2px;
+  border-radius: 10px;
   padding: 6px;
   border: 1px solid var(--line);
 }
@@ -1411,7 +1418,7 @@ button {
   padding: 3px 9px;
   background-color: var(--ochre-tint);
   color: var(--ochre-ink);
-  border-radius: 2px;
+  border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
@@ -1523,7 +1530,7 @@ button {
   white-space: nowrap;
   background-color: var(--ochre);
   color: #fff;
-  border-radius: 2px;
+  border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.56rem;
   font-weight: 600;
@@ -1817,7 +1824,7 @@ button {
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.12em;
-  border-radius: 2px;
+  border-radius: 999px;
 }
 
 .pulse-dot {
@@ -1910,7 +1917,7 @@ button {
 }
 
 .teaser-frame .photo-slot {
-  border-radius: 2px;
+  border-radius: 8px;
 }
 
 .dark-caption {
@@ -2033,7 +2040,7 @@ button {
   padding: 8px 16px;
   background-color: var(--card);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 999px;
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--ink-muted);
@@ -2362,7 +2369,7 @@ button {
 .archive-draft-chip {
   padding: 3px 9px;
   border: 1px dashed var(--line-strong);
-  border-radius: 2px;
+  border-radius: 999px;
   color: var(--ink-faint);
   font-family: var(--font-mono);
   font-size: 0.6rem;
@@ -2477,7 +2484,7 @@ button {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 999px;
   font-size: 0.86rem;
   color: var(--ink-soft);
   transform: translateY(140%);
@@ -2548,7 +2555,7 @@ button {
 .footer-logo-yerguir {
   width: 56px;
   height: 56px;
-  border-radius: 2px;
+  border-radius: 10px;
   object-fit: contain;
   background: #fff;
   padding: 4px;
@@ -2586,7 +2593,7 @@ button {
   padding: 8px 12px;
   background-color: rgba(255, 253, 248, 0.7);
   border: 1px solid var(--line);
-  border-radius: 2px;
+  border-radius: 999px;
   font-size: 0.8rem;
   color: var(--ink-muted);
 }
@@ -2778,7 +2785,7 @@ button {
   padding: 6px 14px;
   background-color: var(--crimson);
   color: #fff;
-  border-radius: 2px;
+  border-radius: 999px;
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 0.9rem;
