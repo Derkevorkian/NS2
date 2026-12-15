@@ -40,8 +40,8 @@ window.PROJET_YERGUIR_DATA = {
     // REMPLACEZ "#helloasso" PAR VOTRE LIEN HELLOASSO EXACT
     // Exemple : "https://www.helloasso.com/associations/nor-seround/collectes/projet-yerguir"
     helloAsso: "#helloasso",
-    instagramProjetYerguir: "https://www.instagram.com/fra_norseround/",
-    instagramNorSeround: "https://www.instagram.com/fra_norseround/",
+    instagramProjetYerguir: "https://www.instagram.com/projetyerguir/",
+    instagramNorSeround: "https://www.instagram.com/franorseround/",
     norSeroundSite: "https://norseround.com/",
     haiastanMedia: "https://haiastan.org/",
     contactEmail: "contact@norseround.com"
@@ -74,8 +74,8 @@ window.PROJET_YERGUIR_DATA = {
   // jour cookies.html et confidentialite.html.
   // ==========================================================================
   instagram: {
-    handle: "@fra_norseround",
-    profileUrl: "https://www.instagram.com/fra_norseround/",
+    handle: "@projetyerguir",
+    profileUrl: "https://www.instagram.com/projetyerguir/",
     caption:
       "Retrouvez les reportages photo, les coulisses des Jampars et les campagnes solidaires directement sur notre compte Instagram.",
     embedPosts: []

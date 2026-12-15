@@ -206,6 +206,16 @@
 
     const igPy = document.getElementById("footer-ig-py");
     if (igPy) igPy.href = data.links.instagramProjetYerguir;
+    const igNs = document.getElementById("footer-ig-ns");
+    if (igNs && data.links.instagramNorSeround) igNs.href = data.links.instagramNorSeround;
+    const hIgPy = document.getElementById("header-ig-py");
+    if (hIgPy) hIgPy.href = data.links.instagramProjetYerguir;
+    const hIgNs = document.getElementById("header-ig-ns");
+    if (hIgNs && data.links.instagramNorSeround) hIgNs.href = data.links.instagramNorSeround;
+    const hOrg = document.getElementById("header-org-link");
+    if (hOrg && data.links.norSeroundSite) hOrg.href = data.links.norSeroundSite;
+    const hOrgLogo = document.getElementById("header-org-logo");
+    if (hOrgLogo && data.assets.logoOrganization) hOrgLogo.src = data.assets.logoOrganization;
 
     const nsLink = document.getElementById("footer-norseround");
     if (nsLink) nsLink.href = data.links.norSeroundSite;
