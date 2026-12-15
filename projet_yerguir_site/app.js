@@ -951,12 +951,12 @@
      PALETTE DE COULEURS
      data.js → meta.theme, ou ?theme=... dans l'adresse pour comparer.
      ------------------------------------------------------------------------ */
-  const THEMES = { graphite: "Graphite", sable: "Sable", armenie: "Arménie", tuf: "Tuf" };
+  const THEMES = { seround: "Nor Seround", graphite: "Graphite", sable: "Sable", armenie: "Arménie", tuf: "Tuf" };
 
   function applyTheme() {
     const params = new URLSearchParams(window.location.search);
     const fromUrl = params.get("theme");
-    const theme = THEMES[fromUrl] ? fromUrl : THEMES[data.meta.theme] ? data.meta.theme : "graphite";
+    const theme = THEMES[fromUrl] ? fromUrl : THEMES[data.meta.theme] ? data.meta.theme : "seround";
     document.documentElement.dataset.theme = theme;
 
     if (!params.has("theme")) return;
