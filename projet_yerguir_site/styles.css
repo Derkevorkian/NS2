@@ -58,8 +58,203 @@
 
 /* --------------------------------------------------------------------------
    PALETTES DE COULEURS (choisir dans data.js → meta.theme,
-   ou tester dans le navigateur avec ?theme=sable | armenie | tuf)
+   ou tester dans le navigateur avec ?theme=seround | graphite | sable | armenie | tuf)
    -------------------------------------------------------------------------- */
+
+/* E · « Nor Seround » : blanc lumineux, rouge et orange du logo,
+   anthracite doux (moins foncé que le noir) pour les contrastes */
+[data-theme="seround"] {
+  --paper: #fbfaf7;
+  --paper-warm: #ffffff;
+  --sand: #f3f1ec;
+  --sand-deep: #dedbd3;
+  --card: #ffffff;
+  --ink: #26272b;
+  --ink-soft: #3a3b40;
+  --ink-muted: #66676d;
+  --ink-faint: #9b9ca2;
+  --crimson: #d0202a;
+  --crimson-hover: #ad1820;
+  --crimson-tint: #fde6e6;
+  --ochre: #e8801f;
+  --ochre-soft: #f5a04a;
+  --ochre-ink: #a4520a;
+  --ochre-tint: #fff0df;
+  /* « Noir » adouci : anthracite doux à la place du noir et du bleu */
+  --blue: #3b3c41;
+  --blue-soft: #ededeb;
+  --line: rgba(38, 39, 43, 0.12);
+  --line-strong: rgba(38, 39, 43, 0.22);
+  --shadow-sm: 0 2px 6px -2px rgba(30, 32, 60, 0.1);
+  --shadow-md: 0 18px 40px -24px rgba(30, 32, 60, 0.3);
+  --shadow-lg: 0 30px 70px -30px rgba(30, 32, 60, 0.38);
+}
+
+[data-theme="seround"] .film-grain {
+  filter: grayscale(1);
+  opacity: 0.08;
+}
+
+[data-theme="seround"] .hero-title .serif-italic {
+  color: #ffb066;
+}
+
+[data-theme="seround"] .photo-placeholder {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(232, 128, 31, 0.22), transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(208, 32, 42, 0.1), transparent 50%),
+    #f1efea;
+}
+
+/* Section Dons en anthracite doux */
+[data-theme="seround"] .support-section {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(232, 128, 31, 0.18), transparent 40%),
+    radial-gradient(circle at 5% 95%, rgba(208, 32, 42, 0.2), transparent 45%),
+    var(--blue);
+  color: #fff;
+}
+
+[data-theme="seround"] .support-section .section-title,
+[data-theme="seround"] .support-section .support-desc {
+  color: #fff;
+}
+
+[data-theme="seround"] .support-section .accent-crimson {
+  color: #ffb066;
+}
+
+[data-theme="seround"] .support-section .cerfa-box {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+  border-left-color: var(--ochre);
+}
+
+[data-theme="seround"] .support-section .cerfa-box p {
+  color: #d9d9d6;
+}
+
+[data-theme="seround"] .support-section .cerfa-badge {
+  background: var(--ochre);
+  color: #fff;
+}
+
+[data-theme="seround"] .donate-result {
+  background: #f6f5f2;
+}
+
+[data-theme="seround"] .pillar-index {
+  color: var(--ochre);
+}
+
+[data-theme="seround"] .roadmap-box {
+  background: var(--blue);
+}
+
+[data-theme="seround"] .status-pill {
+  background: var(--ochre-tint);
+  color: var(--ochre-ink);
+}
+
+[data-theme="seround"] .pulse-dot {
+  background-color: var(--ochre);
+}
+
+[data-theme="seround"] .stat-item:nth-child(even) .stat-value { color: var(--ochre); }
+
+[data-theme="seround"] .meta-item:nth-child(even) { border-left-color: var(--crimson); }
+
+[data-theme="seround"] .archive-card:nth-child(even) .archive-year-chip { color: var(--ochre-ink); }
+[data-theme="seround"] .archive-card.is-key .archive-year-chip { color: #fff; }
+
+[data-theme="seround"] .site-footer {
+  background: var(--sand);
+  border-top: 0;
+}
+
+[data-theme="seround"] .site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--crimson) 0 50%, var(--ochre) 50%);
+}
+
+/* D · « Graphite » : noir & blanc adouci (anthracite doux au lieu du noir),
+   blancs et gris clairs, rouge réservé aux boutons et repères */
+[data-theme="graphite"] {
+  --paper: #f7f7f5;
+  --paper-warm: #ffffff;
+  --sand: #efefec;
+  --sand-deep: #d8d8d4;
+  --card: #ffffff;
+  --ink: #2a2b2e;
+  --ink-soft: #3d3e42;
+  --ink-muted: #6a6b70;
+  --ink-faint: #9c9da1;
+  --crimson: #b81d24;
+  --crimson-hover: #96141a;
+  --crimson-tint: #f8e4e4;
+  --ochre: #55565b;
+  --ochre-soft: #8d8e93;
+  --ochre-ink: #46474c;
+  --ochre-tint: #ececea;
+  --line: rgba(42, 43, 46, 0.12);
+  --line-strong: rgba(42, 43, 46, 0.22);
+  --shadow-sm: 0 2px 6px -2px rgba(30, 30, 35, 0.1);
+  --shadow-md: 0 18px 40px -24px rgba(30, 30, 35, 0.3);
+  --shadow-lg: 0 30px 70px -30px rgba(30, 30, 35, 0.35);
+}
+
+[data-theme="graphite"] .film-grain {
+  filter: grayscale(1);
+  opacity: 0.1;
+}
+
+[data-theme="graphite"] .donate-result,
+[data-theme="graphite"] .site-footer {
+  background: var(--sand);
+}
+
+[data-theme="graphite"] .photo-placeholder {
+  background: linear-gradient(135deg, #ededea, #dcdcd8);
+}
+
+[data-theme="graphite"] .hero-title .serif-italic {
+  color: #fff;
+}
+
+/* Contrastes ciblés en anthracite doux */
+[data-theme="graphite"] .support-section {
+  background: #3a3b3f;
+  color: #f5f5f3;
+}
+
+[data-theme="graphite"] .support-section .section-title,
+[data-theme="graphite"] .support-section .support-desc {
+  color: #f5f5f3;
+}
+
+[data-theme="graphite"] .support-section .accent-crimson {
+  color: #f0a5a8;
+}
+
+[data-theme="graphite"] .support-section .cerfa-box {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  border-left-color: #fff;
+}
+
+[data-theme="graphite"] .support-section .cerfa-box p {
+  color: #cfcfcc;
+}
+
+[data-theme="graphite"] .support-section .cerfa-badge {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
 
 /* B · « Arménie » : ivoire, bleu nuit, rouge drapeau et abricot */
 [data-theme="armenie"] {
@@ -473,7 +668,7 @@ button {
   display: flex;
   align-items: center;
   padding-top: env(safe-area-inset-top);
-  background-color: rgba(251, 247, 239, 0.82);
+  background-color: color-mix(in srgb, var(--paper-warm) 85%, transparent);
   backdrop-filter: saturate(1.4) blur(14px);
   -webkit-backdrop-filter: saturate(1.4) blur(14px);
   border-bottom: 1px solid transparent;
@@ -481,7 +676,7 @@ button {
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(251, 247, 239, 0.95);
+  background-color: color-mix(in srgb, var(--paper-warm) 96%, transparent);
   border-bottom-color: var(--line);
   box-shadow: 0 10px 30px -22px rgba(73, 48, 24, 0.5);
 }
@@ -622,7 +817,7 @@ button {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background-color: rgba(247, 241, 230, 0.98);
+  background-color: color-mix(in srgb, var(--paper) 98%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   color: var(--ink);
@@ -1201,6 +1396,7 @@ button {
 
 /* Carte du simulateur */
 .donate-card {
+  color: var(--ink);
   background-color: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
