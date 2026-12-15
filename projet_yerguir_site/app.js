@@ -220,6 +220,7 @@
     renderArchives("all");
     setupTimelineControls();
     renderInstagramStrip();
+    renderGallery();
   }
 
   /* ------------------------------------------------------------------------
@@ -817,6 +818,28 @@
   /* ------------------------------------------------------------------------
      5. INTÉGRATION INSTAGRAM (OFFICIELLE SANS SCRAPING)
      ------------------------------------------------------------------------ */
+  function renderGallery() {
+    const grid = document.getElementById("gallery-grid");
+    if (!grid || !Array.isArray(data.gallery)) return;
+    grid.innerHTML = "";
+    data.gallery.forEach((photo) => {
+      const fig = document.createElement("figure");
+      fig.className = "gallery-item";
+      const img = document.createElement("img");
+      img.src = photo.src;
+      img.alt = photo.alt || "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      if (photo.w && photo.h) {
+        img.width = photo.w;
+        img.height = photo.h;
+      }
+      img.addEventListener("error", () => fig.remove());
+      fig.appendChild(img);
+      grid.appendChild(fig);
+    });
+  }
+
   function renderInstagramStrip() {
     const container = document.getElementById("instagram-strip");
     if (!container || !data.instagram) return;

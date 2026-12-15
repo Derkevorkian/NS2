@@ -647,8 +647,12 @@ button {
   object-fit: cover;
 }
 
+/* Masquée tant qu'elle n'a pas chargé, mais pas en display:none :
+   une image loading="lazy" en display:none ne se charge jamais */
 .photo-slot.is-empty img {
-  display: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
 }
 
 .photo-placeholder {
@@ -3102,4 +3106,32 @@ button {
     bottom: auto;
     height: min(40%, 130vw);
   }
+}
+
+/* ============ GALERIE ============ */
+.gallery-grid {
+  margin-top: 40px;
+  columns: 2 160px;
+  column-gap: 12px;
+}
+@media (min-width: 768px) {
+  .gallery-grid { columns: 3 220px; column-gap: 16px; }
+}
+@media (min-width: 1100px) {
+  .gallery-grid { columns: 4 220px; }
+}
+.gallery-item {
+  margin: 0 0 12px;
+  break-inside: avoid;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--sand);
+}
+@media (min-width: 768px) {
+  .gallery-item { margin-bottom: 16px; }
+}
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
