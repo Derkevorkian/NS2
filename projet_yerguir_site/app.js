@@ -1000,11 +1000,11 @@
     else delete document.documentElement.dataset.accent;
 
     // Disposition du motif de l'Artsakh (section dons) : meta.artsakh ou ?artsakh=
-    const ARTSAKH = ["geant", "traverse", "frise", "coin"];
+    const ARTSAKH = ["filigrane", "voile", "ornement"];
     const artsakh = params.get("artsakh");
     document.documentElement.dataset.artsakh = ARTSAKH.includes(artsakh)
       ? artsakh
-      : ARTSAKH.includes(data.meta.artsakh) ? data.meta.artsakh : "geant";
+      : ARTSAKH.includes(data.meta.artsakh) ? data.meta.artsakh : "ornement";
 
     if (!params.has("theme")) return;
     const picker = document.createElement("nav");
