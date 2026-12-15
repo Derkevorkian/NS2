@@ -8,5 +8,6 @@ Le site est dans le dossier `projet_yerguir_site/`. Pour le voir, ouvrir `projet
 - **Photos de terrain et d'archives** : voir `projet_yerguir_site/assets/photos/README.txt`.
 - **Années clés de la frise** : `key: true` sur une édition dans `archives`.
 - **Palette de couleurs** : `meta.theme` dans `data.js` (`"sable"`, `"armenie"` ou `"tuf"`). Pour comparer en direct, ajouter `?theme=sable` à l'adresse : un petit sélecteur apparaît en bas de page.
-- **Aperçu en ligne** : `netlify.toml` publie `projet_yerguir_site/` sur Netlify. Une fois le dépôt relié à Netlify, chaque push sur `main` met le site à jour et chaque pull request reçoit sa propre adresse d'aperçu.
+- **En ligne (GitHub Pages)** : https://derkevorkian.github.io/NS2/ (mis à jour automatiquement à chaque modification de `main` ; le `index.html` à la racine redirige vers `projet_yerguir_site/`).
+- **Aperçu Netlify (optionnel)** : `netlify.toml` publie `projet_yerguir_site/` sur Netlify. Une fois le dépôt relié à Netlify, chaque push sur `main` met le site à jour et chaque pull request reçoit sa propre adresse d'aperçu.
 - **Dossier `hebergement/`** (sécurité, nginx, DNS) : il reste volontairement hors du dépôt et ne doit jamais être publié.
