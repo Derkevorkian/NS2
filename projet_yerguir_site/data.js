@@ -43,8 +43,16 @@ window.PROJET_YERGUIR_DATA = {
     logoPrimary: "./assets/badge-yerguir.jpg",
     // Emblème discret de l'organisation porteuse (Footer)
     logoOrganization: "./assets/logo-nor-seround.jpg",
-    // Photo du Hero (conservée)
-    heroBg: "./assets/hero-ararat.jpg",
+    // Photo du Hero : monument « Nous sommes nos montagnes » (Tatik-Papik), Artsakh.
+    // Déposez la photo sous ce nom exact dans assets/. Tant qu'elle manque,
+    // le site affiche automatiquement heroFallback (l'ancienne photo).
+    heroBg: "./assets/hero-tatik-papik.jpg",
+    heroFallback: "./assets/hero-ararat.jpg",
+    heroAlt:
+      "Le monument « Nous sommes nos montagnes » (Tatik-Papik) en Artsakh, sous un ciel lumineux",
+    // Crédit photo affiché discrètement en bas du Hero (obligatoire pour une
+    // photo sous licence libre, ex. Wikimedia Commons). Laissez "" pour masquer.
+    heroCredit: "",
     // Emplacements glisser-déposer (ajoutez mission.jpg et py-2027.jpg dans assets/photos/)
     missionPhotoBase: "./assets/photos/mission",
     teaser2027PhotoBase: "./assets/photos/py-2027"
@@ -131,25 +139,41 @@ window.PROJET_YERGUIR_DATA = {
     description:
       "Le Projet Yerguir repose intégralement sur la générosité de nos donateurs, des familles et des partenaires associatifs. Grâce à la plateforme sécurisée HelloAsso (sans frais bancaires pour l'association), chaque contribution finance directement les activités, les repas, les transports et le matériel pour les enfants.",
     cerfaNote:
-      "Grâce au cadre associatif d'intérêt général, vos dons ouvrent droit à une réduction d'impôt de 66 % (un don de 100 € ne vous coûte réellement que 34 € après déduction fiscale).",
-    tiers: [
-      {
-        amount: "20 €",
-        afterTax: "6,80 € après déduction",
-        impact: "Finance une journée complète d'activités, de repas et de goûters pour 1 enfant au Jampar."
-      },
-      {
-        amount: "50 €",
-        afterTax: "17 € après déduction",
-        impact: "Équipe un groupe d'atelier en fournitures scolaires, sportives et créatives pour toute la semaine."
-      },
-      {
-        amount: "100 €",
-        afterTax: "34 € après déduction",
-        impact: "Assure la prise en charge complète de 5 enfants (repas, sorties pédagogiques et encadrement).",
-        featured: true
-      }
-    ],
+      "Grâce au cadre associatif d'intérêt général, vos dons ouvrent droit à une réduction d'impôt de 66 %, dans la limite de 20 % du revenu imposable. Un reçu fiscal vous est envoyé automatiquement par HelloAsso.",
+    // ------------------------------------------------------------------------
+    // SIMULATEUR DE DON
+    // presets : cartes cliquables. defaultAmount : montant sélectionné au départ.
+    // taxRate : taux de réduction d'impôt (0.66 = 66 %).
+    // childCost : coût d'une journée complète pour 1 enfant au Jampar, sert au
+    // calcul de l'impact pour un montant libre.
+    // ------------------------------------------------------------------------
+    simulator: {
+      taxRate: 0.66,
+      defaultAmount: 50,
+      childCost: 20,
+      maxAmount: 1000000,
+      smallImpact:
+        "Contribue aux goûters, au matériel des ateliers et aux sorties des enfants au Jampar.",
+      presets: [
+        {
+          amount: 20,
+          impact: "Finance une journée complète d'activités, de repas et de goûters pour 1 enfant au Jampar.",
+          children: 1
+        },
+        {
+          amount: 50,
+          impact: "Équipe un groupe d'atelier en fournitures scolaires, sportives et créatives pour toute la semaine.",
+          children: 2
+        },
+        {
+          amount: 100,
+          impact: "Assure la prise en charge complète de 5 enfants (repas, sorties pédagogiques et encadrement).",
+          children: 5,
+          featured: true,
+          badge: "Fort impact"
+        }
+      ]
+    },
     ctaLabel: "Faire un don sur HelloAsso",
     ctaSubtext: "Paiement 100 % sécurisé · Reçu fiscal automatique"
   },
@@ -186,10 +210,12 @@ window.PROJET_YERGUIR_DATA = {
   // ARCHIVES : CONTINUITÉ DU PROJET YERGIR (2025 → 2001)
   // Catégories : "ete" | "hiver" | "rehabilitation"
   // Périodes : "recent" (2022+) | "historique" (avant 2022)
+  // key: true → année clé, mise en valeur dans la frise (carte plus grande)
   // ==========================================================================
   archives: [
     {
       id: "py-2025-hiver",
+      key: true,
       year: "2025",
       period: "recent",
       season: "Hiver · Solidarité",
@@ -230,6 +256,7 @@ window.PROJET_YERGUIR_DATA = {
     },
     {
       id: "py-2023-solidarite",
+      key: true,
       year: "2023",
       period: "recent",
       season: "Hiver · Urgence & Soutien",
@@ -375,6 +402,7 @@ window.PROJET_YERGUIR_DATA = {
     },
     {
       id: "py-2001-2008",
+      key: true,
       year: "2001 – 2008",
       period: "historique",
       isPlaceholder: true,

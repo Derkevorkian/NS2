@@ -2,7 +2,8 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f1e6" />
   <title>Projet Yerguir — Solidarité &amp; Jeunesse en Arménie</title>
   <meta
     name="description"
@@ -103,11 +104,12 @@
       <div class="hero-media">
         <img
           id="hero-bg-img"
-          src="./assets/hero-ararat.jpg"
-          alt="Hauts plateaux d'Arménie et mont Ararat au crépuscule"
+          src="./assets/hero-tatik-papik.jpg"
+          alt="Le monument « Nous sommes nos montagnes » (Tatik-Papik) en Artsakh, sous un ciel lumineux"
           class="hero-bg"
+          fetchpriority="high"
         />
-        <div class="hero-scrim"></div>
+        <div class="hero-scrim" aria-hidden="true"></div>
       </div>
 
       <div class="container hero-content">
@@ -131,30 +133,35 @@
         <p class="hero-subtitle" id="hero-subtitle" data-reveal></p>
 
         <div class="hero-ctas" data-reveal>
-          <a href="#projet" class="btn btn-outline-light btn-lg" id="hero-primary-cta">
-            <span>Découvrir le projet</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M12 5v14M5 12l7 7 7-7" />
-            </svg>
-          </a>
           <a href="#helloasso" class="btn btn-primary btn-lg js-helloasso-link" id="hero-secondary-cta">
             <span>Faire un don</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <path d="M7 17L17 7M17 7H8M17 7V16" />
             </svg>
           </a>
+          <a href="#projet" class="btn btn-glass btn-lg" id="hero-primary-cta">
+            <span>Découvrir le projet</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+          </a>
         </div>
-
-        <div class="hero-meta-strip" id="hero-meta-strip" data-reveal></div>
       </div>
 
-      <!-- Subtle Armenian tricolor editorial rule -->
+      <p class="hero-credit" id="hero-credit" hidden></p>
+    </section>
+
+    <!-- Bandeau clair sous le Hero (repères clés) -->
+    <div class="hero-band">
+      <div class="container">
+        <div class="hero-meta-strip" id="hero-meta-strip"></div>
+      </div>
       <div class="tricolor-rule" aria-hidden="true">
         <span class="tri-red"></span>
         <span class="tri-blue"></span>
         <span class="tri-ochre"></span>
       </div>
-    </section>
+    </div>
 
     <!-- =================================================================== -->
     <!-- 2. SECTION "QU'EST-CE QUE LE PROJET YERGIR ?"                     -->
@@ -227,22 +234,78 @@
     <!-- =================================================================== -->
     <!-- 3. SECTION "SOUTENIR LE PROJET" (LIEN HELLOASSO)                    -->
     <!-- =================================================================== -->
-    <section class="section section-obsidian support-section" id="soutenir" aria-labelledby="support-title">
+    <section class="section section-sand support-section" id="soutenir" aria-labelledby="support-title">
       <div id="helloasso" class="anchor-offset" aria-hidden="true"></div>
       <div class="container">
         <div class="support-layout">
           <div class="support-intro" data-reveal>
-            <span class="mono-tag accent-ochre" id="support-eyebrow">02 · SOUTENIR SUR HELLOASSO</span>
-            <h2 class="section-title text-light" id="support-title"></h2>
+            <span class="mono-tag accent-crimson" id="support-eyebrow">02 · SOUTENIR SUR HELLOASSO</span>
+            <h2 class="section-title" id="support-title"></h2>
             <p class="support-desc" id="support-desc"></p>
 
             <div class="cerfa-box">
               <div class="cerfa-badge">66 % DÉDUCTIBLE</div>
               <p id="support-cerfa"></p>
             </div>
+          </div>
+
+          <!-- Simulateur de don : cartes cliquables + montant libre + calcul en temps réel -->
+          <div class="donate-card" id="donate-simulator" data-reveal>
+            <div class="donate-card-head">
+              <span class="mono-tag">SIMULATEUR DE DON</span>
+              <span class="donate-card-hint">Choisissez un montant</span>
+            </div>
+
+            <div class="amount-grid" id="amount-grid" role="radiogroup" aria-label="Montant du don"></div>
+
+            <div class="custom-amount">
+              <label for="custom-amount-input" class="custom-amount-label">Montant libre</label>
+              <div class="custom-amount-field">
+                <input
+                  type="text"
+                  id="custom-amount-input"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="Choisir un autre montant"
+                  aria-describedby="custom-amount-help"
+                />
+                <span class="custom-amount-currency" aria-hidden="true">€</span>
+              </div>
+              <p class="custom-amount-help" id="custom-amount-help">Saisissez la somme de votre choix, par exemple 150.</p>
+            </div>
+
+            <div class="donate-result" id="donate-result" aria-live="polite">
+              <dl class="result-grid">
+                <div class="result-cell">
+                  <dt>Votre don</dt>
+                  <dd id="res-amount">—</dd>
+                </div>
+                <div class="result-cell">
+                  <dt>Réduction d'impôt (66 %)</dt>
+                  <dd id="res-deduction">—</dd>
+                </div>
+                <div class="result-cell is-highlight">
+                  <dt>Coût réel pour vous</dt>
+                  <dd id="res-cost">—</dd>
+                </div>
+              </dl>
+
+              <div class="result-bar" aria-hidden="true">
+                <span class="result-bar-cost" id="res-bar-cost"></span>
+                <span class="result-bar-deduction" id="res-bar-deduction"></span>
+              </div>
+
+              <p class="result-sentence" id="res-sentence"></p>
+
+              <div class="result-impact">
+                <span class="result-impact-tag">IMPACT CONCRET</span>
+                <p id="res-impact"></p>
+                <div class="impact-dots" id="res-dots" aria-hidden="true"></div>
+              </div>
+            </div>
 
             <div class="support-cta-group">
-              <a href="#helloasso" class="btn btn-primary btn-xl js-helloasso-link" id="support-main-cta">
+              <a href="#helloasso" class="btn btn-primary btn-xl btn-block js-helloasso-link" id="support-main-cta">
                 <span id="support-cta-label">Faire un don sur HelloAsso</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                   <path d="M7 17L17 7M17 7H8M17 7V16" />
@@ -251,13 +314,11 @@
               <span class="cta-subtext" id="support-cta-subtext"></span>
             </div>
 
-            <!-- Helpful notice when HelloAsso is still set to placeholder #helloasso -->
+            <!-- Rappel tant que le lien HelloAsso est encore un lien d'attente -->
             <div class="placeholder-notice" id="helloasso-notice" hidden>
-              <strong>Lien placeholder actif :</strong> remplacez <code>links.helloAsso</code> dans <code>data.js</code> par votre URL officielle HelloAsso pour activer la redirection directe.
+              <strong>Lien d'attente :</strong> remplacez <code>links.helloAsso</code> dans <code>data.js</code> par l'adresse officielle de la collecte HelloAsso.
             </div>
           </div>
-
-          <div class="support-tiers" id="support-tiers" data-reveal></div>
         </div>
       </div>
     </section>
@@ -329,38 +390,64 @@
         <div class="archives-head" data-reveal>
           <div>
             <span class="mono-tag accent-crimson">04 · MÉMOIRE DU TERRAIN (2001 — 2025)</span>
-            <h2 class="section-title" id="archives-title">Archives — Les anciens PY</h2>
+            <h2 class="section-title" id="archives-title">Archives — <span class="serif-italic">les anciens PY</span></h2>
             <p class="section-intro">
-              Plus de deux décennies de solidarité continue entre diaspora et Arménie. Cliquez sur une édition pour consulter son compte-rendu détaillé.
+              Vingt-cinq ans de solidarité entre la diaspora et l'Arménie. Faites défiler la frise, touchez une année, puis ouvrez une édition pour lire son récit.
             </p>
           </div>
 
-          <div class="archive-filters" role="tablist" aria-label="Filtrer les archives">
-            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
-              Toutes (2001–2025)
+          <div class="archive-filters" role="group" aria-label="Filtrer les archives">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Toutes</button>
+            <button type="button" class="filter-btn" data-filter="ete" aria-pressed="false">Été · Jampars</button>
+            <button type="button" class="filter-btn" data-filter="hiver" aria-pressed="false">Hiver · Solidarité</button>
+            <button type="button" class="filter-btn" data-filter="rehabilitation" aria-pressed="false">Urgence &amp; chantiers</button>
+            <button type="button" class="filter-btn" data-filter="historique" aria-pressed="false">Avant 2022</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline" data-reveal>
+        <!-- Repères d'années (frise) -->
+        <div class="container">
+          <nav class="timeline-rail" id="timeline-rail" aria-label="Aller à une année"></nav>
+          <div class="timeline-progress" aria-hidden="true"><span id="timeline-progress-bar"></span></div>
+        </div>
+
+        <!-- Carrousel horizontal de cartes asymétriques -->
+        <div
+          class="timeline-track"
+          id="archives-track"
+          tabindex="0"
+          role="region"
+          aria-roledescription="carrousel"
+          aria-label="Éditions du Projet Yerguir, de la plus récente à la plus ancienne"
+        ></div>
+
+        <div class="container">
+          <div class="timeline-controls">
+            <button type="button" class="timeline-arrow" id="timeline-prev" aria-label="Édition précédente">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7" /></svg>
             </button>
-            <button type="button" class="filter-btn" data-filter="ete" role="tab" aria-selected="false">
-              Été · Jampars
-            </button>
-            <button type="button" class="filter-btn" data-filter="hiver" role="tab" aria-selected="false">
-              Hiver · Solidarité
-            </button>
-            <button type="button" class="filter-btn" data-filter="rehabilitation" role="tab" aria-selected="false">
-              Urgence &amp; Soutien
-            </button>
-            <button type="button" class="filter-btn" data-filter="historique" role="tab" aria-selected="false">
-              Avant 2022
+            <p class="timeline-counter" id="timeline-counter" aria-live="polite"></p>
+            <button type="button" class="timeline-arrow" id="timeline-next" aria-label="Édition suivante">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
             </button>
           </div>
         </div>
+      </div>
 
-        <div class="archives-grid" id="archives-grid" data-reveal></div>
-
-        <!-- Instagram Terrain Feed / Strip -->
+      <div class="container">
+        <!-- Instagram -->
         <div class="instagram-strip" id="instagram-strip" data-reveal></div>
       </div>
     </section>
   </main>
+
+  <!-- Barre de don fixe sur mobile -->
+  <div class="mobile-donate" id="mobile-donate">
+    <span class="mobile-donate-text">66 % déductible · <strong>Faire un don</strong></span>
+    <a href="#soutenir" class="btn btn-primary btn-sm">Je donne</a>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- 6. FOOTER (Projet Yerguir en principal, Nor Seround en soutien discret) -->
@@ -378,7 +465,7 @@
               loading="lazy"
             />
             <div>
-              <p class="footer-org">PROJET YERGIR</p>
+              <p class="footer-org">PROJET YERGUIR</p>
               <p class="footer-suborg">Solidarité &amp; Jeunesse en Arménie · Depuis 2001</p>
             </div>
           </div>
@@ -452,7 +539,7 @@
       <div class="modal-media">
         <div class="photo-slot photo-slot-16x9" id="modal-photo-slot">
           <img id="modal-img" src="" alt="" />
-          <div class="photo-placeholder photo-placeholder-dark" aria-hidden="true">
+          <div class="photo-placeholder" aria-hidden="true">
             <span class="mono-tag">ARCHIVE PHOTO · À AJOUTER</span>
             <p class="placeholder-title" id="modal-placeholder-label"></p>
             <code class="placeholder-path" id="modal-placeholder-path"></code>
