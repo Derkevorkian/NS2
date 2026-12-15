@@ -52,13 +52,12 @@ window.PROJET_YERGUIR_DATA = {
     logoPrimary: "./assets/badge-yerguir.jpg",
     // Emblème discret de l'organisation porteuse (Footer)
     logoOrganization: "./assets/logo-nor-seround.jpg",
-    // Photo du Hero : monument « Nous sommes nos montagnes » (Tatik-Papik), Artsakh.
-    // Déposez la photo sous ce nom exact dans assets/. Tant qu'elle manque,
-    // le site affiche automatiquement heroFallback (l'ancienne photo).
-    heroBg: "./assets/hero-tatik-papik.jpg",
+    // Photo du Hero : enfants avec des drapeaux, tournée d'hiver 2025 à Goris
+    // (Drive Projet Yerguir). Si le fichier manque, heroFallback prend le relais.
+    heroBg: "./assets/hero-enfants-drapeaux.jpg",
     heroFallback: "./assets/hero-ararat.jpg",
     heroAlt:
-      "Le monument « Nous sommes nos montagnes » (Tatik-Papik) en Artsakh, sous un ciel lumineux",
+      "Des enfants agitent des drapeaux arméniens lors de la tournée solidaire d'hiver à Goris",
     // Crédit photo affiché discrètement en bas du Hero (obligatoire pour une
     // photo sous licence libre, ex. Wikimedia Commons). Laissez "" pour masquer.
     heroCredit: "",

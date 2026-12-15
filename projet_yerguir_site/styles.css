@@ -647,8 +647,12 @@ button {
   object-fit: cover;
 }
 
+/* Masquée tant qu'elle n'a pas chargé, mais pas en display:none :
+   une image loading="lazy" en display:none ne se charge jamais */
 .photo-slot.is-empty img {
-  display: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
 }
 
 .photo-placeholder {
