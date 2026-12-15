@@ -52,12 +52,10 @@ window.PROJET_YERGUIR_DATA = {
     logoPrimary: "./assets/badge-yerguir.jpg",
     // Emblème discret de l'organisation porteuse (Footer)
     logoOrganization: "./assets/logo-nor-seround.jpg",
-    // Photo du Hero : enfants avec des drapeaux, tournée d'hiver 2025 à Goris
-    // (Drive Projet Yerguir). Si le fichier manque, heroFallback prend le relais.
-    heroBg: "./assets/hero-enfants-drapeaux.jpg",
+    // Photo du Hero : le mont Ararat (choix d'Ari, pas de photo d'enfants ici).
+    heroBg: "./assets/hero-ararat.jpg",
     heroFallback: "./assets/hero-ararat.jpg",
-    heroAlt:
-      "Des enfants agitent des drapeaux arméniens lors de la tournée solidaire d'hiver à Goris",
+    heroAlt: "Le mont Ararat sous un ciel lumineux",
     // Crédit photo affiché discrètement en bas du Hero (obligatoire pour une
     // photo sous licence libre, ex. Wikimedia Commons). Laissez "" pour masquer.
     heroCredit: "",
