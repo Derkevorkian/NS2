@@ -355,17 +355,12 @@
       const cost = Math.round((amount - deduction) * 100) / 100;
 
       setText("res-amount", formatEuro(amount));
-      setText("res-deduction", "− " + formatEuro(deduction));
       setText("res-cost", formatEuro(cost));
       setText(
         "res-sentence",
         `Un don de ${formatEuro(amount)} ne vous coûte réellement que ${formatEuro(cost)} après déduction fiscale.`
       );
 
-      const barCost = document.getElementById("res-bar-cost");
-      const barDed = document.getElementById("res-bar-deduction");
-      if (barCost) barCost.style.width = `${(1 - rate) * 100}%`;
-      if (barDed) barDed.style.width = `${rate * 100}%`;
 
       // Impact concret
       const childCost = sim.childCost || 20;
@@ -391,7 +386,7 @@
       }
 
       // Libellé du bouton principal
-      setText("support-cta-label", `Faire un don de ${formatEuro(amount)} sur HelloAsso`);
+      setText("support-cta-label", `Faire un don de ${formatEuro(amount)}`);
 
       const result = document.getElementById("donate-result");
       if (result) {
@@ -484,28 +479,26 @@
       )
       .join("");
 
-    track.innerHTML =
-      currentItems
-        .map((item, i) => {
-          const expectedFile = getPlaceholderFilename(item.photoBase);
-          const yearShort = item.year.split("–")[0].trim();
-          return `
-        <article class="archive-card ${item.key ? "is-key" : ""} ${i % 2 ? "is-low" : ""}" data-index="${i}"
+    track.innerHTML = currentItems
+      .map((item, i) => {
+        const expectedFile = getPlaceholderFilename(item.photoBase);
+        return `
+        <article class="archive-card ${item.key ? "is-key" : ""}" data-index="${i}"
           aria-label="${escapeHtml(item.year)} · ${escapeHtml(item.title)}">
-          <span class="archive-ghost-year" aria-hidden="true">${escapeHtml(yearShort)}</span>
           <div class="archive-thumb">
             <div class="photo-slot is-empty" data-archive-slot="${escapeHtml(item.id)}">
               <img src="" alt="${escapeHtml(item.title)} — ${escapeHtml(item.year)}" loading="lazy" />
               <div class="photo-placeholder" aria-hidden="true">
-                <span class="mono-tag">PHOTO D'ARCHIVE · À AJOUTER</span>
+                <span class="mono-tag">Photo à ajouter</span>
                 <code class="placeholder-path">${escapeHtml(expectedFile)}</code>
               </div>
             </div>
-            <span class="archive-year-chip">${escapeHtml(item.year)}</span>
-            ${item.key ? `<span class="archive-key-chip">Année clé</span>` : ""}
           </div>
           <div class="archive-body">
-            <span class="mono-tag accent-crimson">${escapeHtml(item.season)}</span>
+            <p class="archive-kicker">
+              <span class="archive-year">${escapeHtml(item.year)}</span>
+              <span class="archive-season">${escapeHtml(item.season)}</span>
+            </p>
             <h3 class="archive-title">${escapeHtml(item.title)}</h3>
             <p class="archive-region">${escapeHtml(item.region)}</p>
             <p class="archive-summary">${escapeHtml(item.summary.replace(/^\[À compléter\]\s*/, ""))}</p>
@@ -520,8 +513,8 @@
             </div>
           </div>
         </article>`;
-        })
-        .join("") + `<div class="timeline-end" aria-hidden="true"><span>2001</span><p>Le début de l'aventure.</p></div>`;
+      })
+      .join("");
 
     currentItems.forEach((item) => {
       const slot = track.querySelector(`[data-archive-slot="${item.id}"]`);
@@ -606,8 +599,6 @@
       }
     });
 
-    const item = currentItems[idx];
-    if (item) setText("timeline-counter", `${String(idx + 1).padStart(2, "0")} / ${String(currentItems.length).padStart(2, "0")} · ${item.year}`);
 
     const prev = document.getElementById("timeline-prev");
     const next = document.getElementById("timeline-next");
@@ -714,7 +705,7 @@
     setText("modal-placeholder-path", getPlaceholderFilename(item.photoBase));
     attachPhotoSlot(slot, img, item.photoBase);
 
-    setText("modal-year", `PY ${item.year}`);
+    setText("modal-year", item.year);
     setText("modal-season", item.season);
     setText("modal-region", item.region);
     setText("modal-title", item.title);
