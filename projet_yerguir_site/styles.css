@@ -3044,11 +3044,63 @@ button {
   z-index: 1;
 }
 
-/* Sur mobile, le motif se place en haut à droite, au-dessus du titre */
+/* Dispositions : le motif passe sous le simulateur (le grand bloc blanc) */
+[data-artsakh] .support-section::after {
+  width: auto;
+  transform: none;
+}
+
+/* Géant : toute la hauteur de la section, bord droit = bord du drapeau */
+[data-artsakh="geant"] .support-section::after {
+  top: 0;
+  bottom: 0;
+  height: 100%;
+}
+
+/* Traversant : grand motif qui passe sous tout le simulateur,
+   la pointe ressort entre le texte et le simulateur */
+[data-artsakh="traverse"] .support-section::after {
+  top: 50%;
+  width: calc(50vw + 64px);
+  transform: translateY(-50%);
+}
+
+/* Frise : le motif répété sur toute la hauteur, comme une bordure de tapis */
+[data-artsakh="frise"] .support-section::after {
+  top: 0;
+  bottom: 0;
+  height: auto;
+  width: clamp(120px, 20vw, 300px);
+  aspect-ratio: auto;
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  background-position: right top;
+}
+
+/* Coin : grand motif en bas à droite, qui dépasse sous le simulateur */
+[data-artsakh="coin"] .support-section::after {
+  top: auto;
+  bottom: -6%;
+  right: -2%;
+  height: 75%;
+}
+
+/* Mobile : le simulateur prend toute la largeur ; le motif reste derrière lui
+   et ressort dans les marges, sans passer sous le texte */
 @media (max-width: 959px) {
-  [data-theme="seround"] .support-section::after {
-    top: 0;
-    width: 52px;
+  [data-artsakh] .support-section::after {
+    top: auto;
+    bottom: 4%;
+    width: auto;
+    height: min(52%, 140vw);
     transform: none;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+  [data-artsakh="frise"] .support-section::after {
+    width: 96px;
+    height: 56%;
+    background-size: 100% auto;
+    background-repeat: repeat-y;
   }
 }

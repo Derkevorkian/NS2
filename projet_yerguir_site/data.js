@@ -24,6 +24,10 @@ window.PROJET_YERGUIR_DATA = {
     // "sable" (crème, carmin, ocre), "armenie" (ivoire, bleu nuit, rouge,
     // abricot) ou "tuf" (rose tuf, grenade, olive).
     theme: "orange",
+    // Disposition du motif blanc du drapeau de l'Artsakh dans la section dons :
+    // "geant" (toute la hauteur), "traverse", "frise" (motif répété) ou "coin" (bas à droite).
+    // Comparer avec ?artsakh=geant, ?artsakh=traverse, etc.
+    artsakh: "geant",
     siteName: "Projet Yerguir",
     shortName: "PY",
     organization: "FRA Nor Seround",
