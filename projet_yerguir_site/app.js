@@ -81,8 +81,7 @@
     setText("#hero-primary-cta span", data.hero.primaryCta, true);
     setText("#hero-secondary-cta span", data.hero.secondaryCta, true);
 
-    const heroBg = document.getElementById("hero-bg-img");
-    if (heroBg && data.assets.heroBg) heroBg.src = data.assets.heroBg;
+    setupHeroImage();
 
     const metaStrip = document.getElementById("hero-meta-strip");
     if (metaStrip && Array.isArray(data.hero.metadataStrip)) {
@@ -156,21 +155,7 @@
     setText("support-cta-label", data.support.ctaLabel);
     setText("support-cta-subtext", data.support.ctaSubtext);
 
-    const tiersEl = document.getElementById("support-tiers");
-    if (tiersEl) {
-      tiersEl.innerHTML = data.support.tiers
-        .map(
-          (tier) => `
-          <div class="tier-card ${tier.featured ? "is-featured" : ""}">
-            <div class="tier-header">
-              <span class="tier-amount">${escapeHtml(tier.amount)}</span>
-              <span class="tier-tax">${escapeHtml(tier.afterTax)}</span>
-            </div>
-            <p class="tier-impact">${escapeHtml(tier.impact)}</p>
-          </div>`
-        )
-        .join("");
-    }
+    setupDonationSimulator();
 
     // Section 03 : Projet Yerguir 2027
     const ed = data.edition2027;
@@ -233,6 +218,7 @@
 
     // Archives & Instagram
     renderArchives("all");
+    setupTimelineControls();
     renderInstagramStrip();
   }
 
@@ -267,7 +253,205 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. RENDU & FILTRAGE DES ARCHIVES + MODALE
+     3 bis. HERO : PHOTO TATIK-PAPIK AVEC REPLI AUTOMATIQUE + CRÉDIT
+     ------------------------------------------------------------------------ */
+  function setupHeroImage() {
+    const heroBg = document.getElementById("hero-bg-img");
+    if (!heroBg) return;
+    const { heroBg: src, heroFallback, heroAlt, heroCredit } = data.assets;
+
+    if (heroAlt) heroBg.alt = heroAlt;
+    heroBg.onerror = function () {
+      if (heroFallback && !heroBg.dataset.fallback) {
+        heroBg.dataset.fallback = "1";
+        heroBg.alt = "Hauts plateaux d'Arménie et mont Ararat";
+        heroBg.src = heroFallback;
+      }
+    };
+    if (src && heroBg.getAttribute("src") !== src) heroBg.src = src;
+    // L'image a pu échouer avant que le gestionnaire ne soit posé
+    if (heroBg.complete && heroBg.naturalWidth === 0) heroBg.onerror();
+
+    const credit = document.getElementById("hero-credit");
+    if (credit && heroCredit) {
+      credit.textContent = heroCredit;
+      credit.hidden = false;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     3 ter. SIMULATEUR DE DON (66 %) EN TEMPS RÉEL
+     ------------------------------------------------------------------------ */
+  const euro = new Intl.NumberFormat("fr-FR", {
+    style: "currency",
+    currency: "EUR",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
+  });
+
+  function formatEuro(value) {
+    // Pas de décimales inutiles : 34 € et non 34,00 €
+    const rounded = Math.round(value * 100) / 100;
+    return euro.format(rounded).replace(/ | /g, " ");
+  }
+
+  function parseAmount(raw) {
+    const cleaned = String(raw || "")
+      .replace(/\s|€/g, "")
+      .replace(",", ".");
+    if (!/^\d+(\.\d{0,2})?$/.test(cleaned)) return NaN;
+    return parseFloat(cleaned);
+  }
+
+  function setupDonationSimulator() {
+    const sim = data.support.simulator;
+    const grid = document.getElementById("amount-grid");
+    const input = document.getElementById("custom-amount-input");
+    if (!sim || !grid || !input) return;
+
+    const rate = sim.taxRate || 0.66;
+    let lastPreset = sim.defaultAmount;
+
+    grid.innerHTML = sim.presets
+      .map(
+        (p) => `
+        <button type="button" class="amount-card ${p.featured ? "is-featured" : ""}" role="radio"
+          aria-checked="false" data-amount="${p.amount}">
+          ${p.badge ? `<span class="amount-badge">${escapeHtml(p.badge)}</span>` : ""}
+          <span class="amount-value">${escapeHtml(formatEuro(p.amount))}</span>
+          <span class="amount-after">soit ${escapeHtml(formatEuro(p.amount * (1 - rate)))} après déduction</span>
+          <span class="amount-check" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>
+          </span>
+        </button>`
+      )
+      .join("");
+
+    const cards = Array.from(grid.querySelectorAll(".amount-card"));
+
+    function selectPreset(amount, focus) {
+      cards.forEach((c) => {
+        const on = Number(c.dataset.amount) === amount;
+        c.classList.toggle("is-selected", on);
+        c.setAttribute("aria-checked", on ? "true" : "false");
+        c.tabIndex = on ? 0 : -1;
+        if (on && focus) c.focus();
+      });
+      lastPreset = amount;
+      update(amount, null);
+    }
+
+    function clearPresets() {
+      cards.forEach((c, i) => {
+        c.classList.remove("is-selected");
+        c.setAttribute("aria-checked", "false");
+        c.tabIndex = i === 0 ? 0 : -1;
+      });
+    }
+
+    function update(amount, preset) {
+      const p = preset || sim.presets.find((x) => x.amount === amount);
+      const deduction = Math.round(amount * rate * 100) / 100;
+      const cost = Math.round((amount - deduction) * 100) / 100;
+
+      setText("res-amount", formatEuro(amount));
+      setText("res-deduction", "− " + formatEuro(deduction));
+      setText("res-cost", formatEuro(cost));
+      setText(
+        "res-sentence",
+        `Un don de ${formatEuro(amount)} ne vous coûte réellement que ${formatEuro(cost)} après déduction fiscale.`
+      );
+
+      const barCost = document.getElementById("res-bar-cost");
+      const barDed = document.getElementById("res-bar-deduction");
+      if (barCost) barCost.style.width = `${(1 - rate) * 100}%`;
+      if (barDed) barDed.style.width = `${rate * 100}%`;
+
+      // Impact concret
+      const childCost = sim.childCost || 20;
+      const children = p ? p.children : Math.floor(amount / childCost);
+      let impact;
+      if (p) {
+        impact = p.impact;
+      } else if (children < 1) {
+        impact = sim.smallImpact;
+      } else {
+        const n = children.toLocaleString("fr-FR");
+        impact = `Finance l'équivalent d'une journée complète au Jampar pour ${n} enfant${children > 1 ? "s" : ""} (activités, repas et goûters).`;
+      }
+      setText("res-impact", impact);
+
+      const dots = document.getElementById("res-dots");
+      if (dots) {
+        const shown = Math.min(children, 20);
+        const extra = children - shown;
+        dots.innerHTML =
+          Array.from({ length: shown }, (_, i) => `<span class="impact-dot" style="--i:${i}"></span>`).join("") +
+          (extra > 0 ? `<span class="impact-more">+${extra.toLocaleString("fr-FR")}</span>` : "");
+      }
+
+      // Libellé du bouton principal
+      setText("support-cta-label", `Faire un don de ${formatEuro(amount)} sur HelloAsso`);
+
+      const result = document.getElementById("donate-result");
+      if (result) {
+        result.classList.remove("is-updated");
+        void result.offsetWidth; // relance l'animation
+        result.classList.add("is-updated");
+      }
+    }
+
+    cards.forEach((card, idx) => {
+      card.addEventListener("click", () => {
+        input.value = "";
+        input.classList.remove("is-invalid", "is-active");
+        selectPreset(Number(card.dataset.amount));
+      });
+      // Navigation clavier façon groupe radio
+      card.addEventListener("keydown", (e) => {
+        const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!dir) return;
+        e.preventDefault();
+        const next = cards[(idx + dir + cards.length) % cards.length];
+        input.value = "";
+        input.classList.remove("is-invalid", "is-active");
+        selectPreset(Number(next.dataset.amount), true);
+      });
+    });
+
+    input.addEventListener("input", () => {
+      const raw = input.value.trim();
+      if (raw === "") {
+        input.classList.remove("is-invalid", "is-active");
+        selectPreset(lastPreset);
+        return;
+      }
+      const amount = parseAmount(raw);
+      const valid = amount >= 1 && amount <= (sim.maxAmount || 1000000);
+      input.classList.toggle("is-invalid", !valid);
+      input.setAttribute("aria-invalid", valid ? "false" : "true");
+      if (!valid) {
+        setText("custom-amount-help", "Indiquez un montant en euros, à partir de 1 €.");
+        return;
+      }
+      setText("custom-amount-help", "Montant libre sélectionné.");
+      input.classList.add("is-active");
+      clearPresets();
+      update(amount, null);
+    });
+
+    input.addEventListener("blur", () => {
+      if (input.classList.contains("is-invalid")) return;
+      if (!input.value.trim()) {
+        setText("custom-amount-help", "Saisissez la somme de votre choix, par exemple 150.");
+      }
+    });
+
+    selectPreset(sim.defaultAmount);
+  }
+
+  /* ------------------------------------------------------------------------
+     4. ARCHIVES : FRISE CHRONOLOGIQUE + CARROUSEL HORIZONTAL + MODALE
      ------------------------------------------------------------------------ */
   function getPlaceholderFilename(photoBase) {
     if (!photoBase) return "assets/photos/photo.jpg";
@@ -275,64 +459,223 @@
     return /\.(jpe?g|png|webp|avif)$/i.test(cleaned) ? cleaned : `${cleaned}.jpg`;
   }
 
-  function renderArchives(filter) {
-    const grid = document.getElementById("archives-grid");
-    if (!grid) return;
+  let currentItems = [];
 
-    const items =
+  function renderArchives(filter) {
+    const track = document.getElementById("archives-track");
+    const rail = document.getElementById("timeline-rail");
+    if (!track || !rail) return;
+
+    currentItems =
       filter === "all"
         ? data.archives
         : filter === "historique"
         ? data.archives.filter((item) => item.period === "historique")
         : data.archives.filter((item) => item.category === filter);
 
-    grid.innerHTML = items
-      .map((item) => {
-        const expectedFile = getPlaceholderFilename(item.photoBase);
-        return `
-        <article class="archive-card" data-archive-id="${escapeHtml(item.id)}">
+    rail.innerHTML = currentItems
+      .map(
+        (item, i) => `
+        <button type="button" class="rail-stop ${item.key ? "is-key" : ""}" data-index="${i}"
+          aria-label="Aller à ${escapeHtml(item.year)} : ${escapeHtml(item.title)}">
+          <span class="rail-dot" aria-hidden="true"></span>
+          <span class="rail-year">${escapeHtml(item.year.replace(/\s*–\s*/, "–"))}</span>
+        </button>`
+      )
+      .join("");
+
+    track.innerHTML =
+      currentItems
+        .map((item, i) => {
+          const expectedFile = getPlaceholderFilename(item.photoBase);
+          const yearShort = item.year.split("–")[0].trim();
+          return `
+        <article class="archive-card ${item.key ? "is-key" : ""} ${i % 2 ? "is-low" : ""}" data-index="${i}"
+          aria-label="${escapeHtml(item.year)} · ${escapeHtml(item.title)}">
+          <span class="archive-ghost-year" aria-hidden="true">${escapeHtml(yearShort)}</span>
           <div class="archive-thumb">
-            <div class="photo-slot photo-slot-16x10 is-empty" data-archive-slot="${escapeHtml(item.id)}">
+            <div class="photo-slot is-empty" data-archive-slot="${escapeHtml(item.id)}">
               <img src="" alt="${escapeHtml(item.title)} — ${escapeHtml(item.year)}" loading="lazy" />
               <div class="photo-placeholder" aria-hidden="true">
                 <span class="mono-tag">PHOTO D'ARCHIVE · À AJOUTER</span>
-                <p class="placeholder-title">${escapeHtml(item.year)} · ${escapeHtml(item.title)}</p>
                 <code class="placeholder-path">${escapeHtml(expectedFile)}</code>
               </div>
             </div>
             <span class="archive-year-chip">${escapeHtml(item.year)}</span>
-            ${item.isPlaceholder ? `<span class="archive-draft-chip">À compléter</span>` : ""}
+            ${item.key ? `<span class="archive-key-chip">Année clé</span>` : ""}
           </div>
           <div class="archive-body">
-            <div class="archive-meta">
-              <span class="mono-tag accent-crimson">${escapeHtml(item.season)}</span>
-              <span class="archive-region">${escapeHtml(item.region)}</span>
-            </div>
+            <span class="mono-tag accent-crimson">${escapeHtml(item.season)}</span>
             <h3 class="archive-title">${escapeHtml(item.title)}</h3>
-            <p class="archive-summary">${escapeHtml(item.summary)}</p>
-            <button type="button" class="archive-open-btn" data-open-modal="${escapeHtml(item.id)}">
-              <span>Voir le compte-rendu</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M5 12h14M13 5l7 7-7 7" />
-              </svg>
-            </button>
+            <p class="archive-region">${escapeHtml(item.region)}</p>
+            <p class="archive-summary">${escapeHtml(item.summary.replace(/^\[À compléter\]\s*/, ""))}</p>
+            <div class="archive-foot">
+              <button type="button" class="archive-open-btn" data-open-modal="${escapeHtml(item.id)}">
+                <span>Lire le récit</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+              ${item.isPlaceholder ? `<span class="archive-draft-chip">À compléter</span>` : ""}
+            </div>
           </div>
         </article>`;
-      })
-      .join("");
+        })
+        .join("") + `<div class="timeline-end" aria-hidden="true"><span>2001</span><p>Le début de l'aventure.</p></div>`;
 
-    // Attache le chargement automatique des vraies photos pour chaque carte
-    items.forEach((item) => {
-      const slot = grid.querySelector(`[data-archive-slot="${item.id}"]`);
+    currentItems.forEach((item) => {
+      const slot = track.querySelector(`[data-archive-slot="${item.id}"]`);
       const img = slot?.querySelector("img");
       attachPhotoSlot(slot, img, item.photoBase);
     });
 
-    grid.querySelectorAll("[data-open-modal]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-open-modal");
-        openArchiveModal(id);
+    track.querySelectorAll(".archive-card").forEach((card) => {
+      const btn = card.querySelector("[data-open-modal]");
+      // Toute la carte est cliquable (sauf si l'utilisateur vient de faire glisser)
+      card.addEventListener("click", (e) => {
+        if (track.dataset.dragged === "1") return;
+        openArchiveModal(btn.getAttribute("data-open-modal"), card);
+        e.stopPropagation();
       });
+    });
+
+    rail.querySelectorAll(".rail-stop").forEach((stop) => {
+      stop.addEventListener("click", () => scrollToCard(Number(stop.dataset.index)));
+    });
+
+    track.scrollLeft = 0;
+    updateTimelineState();
+  }
+
+  function getCards() {
+    return Array.from(document.querySelectorAll("#archives-track .archive-card"));
+  }
+
+  function scrollToCard(index) {
+    const track = document.getElementById("archives-track");
+    const cards = getCards();
+    const card = cards[Math.max(0, Math.min(index, cards.length - 1))];
+    if (!track || !card) return;
+    const padding = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    track.scrollTo({ left: card.offsetLeft - padding, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }
+
+  function activeIndex() {
+    const track = document.getElementById("archives-track");
+    const cards = getCards();
+    if (!track || !cards.length) return 0;
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) return cards.length - 1;
+    const padding = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const x = track.scrollLeft + padding;
+    let best = 0;
+    let bestDist = Infinity;
+    cards.forEach((c, i) => {
+      const d = Math.abs(c.offsetLeft - x);
+      if (d < bestDist) {
+        bestDist = d;
+        best = i;
+      }
+    });
+    return best;
+  }
+
+  function updateTimelineState() {
+    const track = document.getElementById("archives-track");
+    const rail = document.getElementById("timeline-rail");
+    if (!track || !rail) return;
+    const idx = activeIndex();
+    const max = track.scrollWidth - track.clientWidth;
+    const ratio = max > 0 ? track.scrollLeft / max : 0;
+
+    const bar = document.getElementById("timeline-progress-bar");
+    if (bar) bar.style.transform = `scaleX(${Math.max(0.04, ratio)})`;
+
+    getCards().forEach((c, i) => c.classList.toggle("is-active", i === idx));
+
+    rail.querySelectorAll(".rail-stop").forEach((stop, i) => {
+      const on = i === idx;
+      stop.classList.toggle("is-active", on);
+      stop.classList.toggle("is-past", i < idx);
+      if (on) {
+        stop.setAttribute("aria-current", "true");
+        // garde l'année active visible dans la frise (sans faire défiler la page)
+        const left = stop.offsetLeft - rail.clientWidth / 2 + stop.clientWidth / 2;
+        if (rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left, behavior: "smooth" });
+      } else {
+        stop.removeAttribute("aria-current");
+      }
+    });
+
+    const item = currentItems[idx];
+    if (item) setText("timeline-counter", `${String(idx + 1).padStart(2, "0")} / ${String(currentItems.length).padStart(2, "0")} · ${item.year}`);
+
+    const prev = document.getElementById("timeline-prev");
+    const next = document.getElementById("timeline-next");
+    if (prev) prev.disabled = track.scrollLeft <= 2;
+    if (next) next.disabled = track.scrollLeft >= max - 2;
+  }
+
+  function setupTimelineControls() {
+    const track = document.getElementById("archives-track");
+    if (!track) return;
+
+    let ticking = false;
+    track.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          updateTimelineState();
+          ticking = false;
+        });
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", updateTimelineState, { passive: true });
+
+    document.getElementById("timeline-prev")?.addEventListener("click", () => scrollToCard(activeIndex() - 1));
+    document.getElementById("timeline-next")?.addEventListener("click", () => scrollToCard(activeIndex() + 1));
+
+    track.addEventListener("keydown", (e) => {
+      if (e.target !== track) return;
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        scrollToCard(activeIndex() + 1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        scrollToCard(activeIndex() - 1);
+      }
+    });
+
+    // Glisser à la souris sur ordinateur (le tactile défile nativement)
+    let startX = 0;
+    let startScroll = 0;
+    let dragging = false;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      dragging = true;
+      track.dataset.dragged = "0";
+      startX = e.clientX;
+      startScroll = track.scrollLeft;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) {
+        track.dataset.dragged = "1";
+        track.classList.add("is-dragging");
+      }
+      if (track.dataset.dragged === "1") track.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener("pointerup", () => {
+      if (!dragging) return;
+      dragging = false;
+      track.classList.remove("is-dragging");
+      if (track.dataset.dragged === "1") {
+        scrollToCard(activeIndex());
+        setTimeout(() => (track.dataset.dragged = "0"), 0);
+      }
     });
   }
 
@@ -342,16 +685,23 @@
       btn.addEventListener("click", () => {
         buttons.forEach((b) => {
           b.classList.remove("is-active");
-          b.setAttribute("aria-selected", "false");
+          b.setAttribute("aria-pressed", "false");
         });
         btn.classList.add("is-active");
-        btn.setAttribute("aria-selected", "true");
-        renderArchives(btn.getAttribute("data-filter") || "all");
+        btn.setAttribute("aria-pressed", "true");
+        const track = document.getElementById("archives-track");
+        track?.classList.add("is-switching");
+        setTimeout(() => {
+          renderArchives(btn.getAttribute("data-filter") || "all");
+          track?.classList.remove("is-switching");
+        }, prefersReducedMotion() ? 0 : 180);
       });
     });
   }
 
-  function openArchiveModal(archiveId) {
+  let lastFocus = null;
+
+  function openArchiveModal(archiveId, originEl) {
     const item = data.archives.find((a) => a.id === archiveId);
     const modal = document.getElementById("archive-modal");
     if (!item || !modal) return;
@@ -373,21 +723,41 @@
 
     const list = document.getElementById("modal-highlights");
     if (list) {
-      list.innerHTML = item.highlights
-        .map((h) => `<li>${escapeHtml(h)}</li>`)
-        .join("");
+      list.innerHTML = item.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("");
     }
 
+    // La modale "sort" de la carte cliquée
+    const dialog = modal.querySelector(".modal-dialog");
+    if (dialog && originEl) {
+      const r = originEl.getBoundingClientRect();
+      const ox = r.left + r.width / 2 - window.innerWidth / 2;
+      const oy = r.top + r.height / 2 - window.innerHeight / 2;
+      dialog.style.setProperty("--origin-x", `${Math.round(ox * 0.35)}px`);
+      dialog.style.setProperty("--origin-y", `${Math.round(oy * 0.35)}px`);
+    }
+
+    lastFocus = document.activeElement;
     modal.hidden = false;
-    document.body.style.overflow = "hidden";
-    document.getElementById("modal-close")?.focus();
+    modal.classList.remove("is-closing");
+    requestAnimationFrame(() => modal.classList.add("is-open"));
+    document.body.classList.add("no-scroll");
+    dialog?.scrollTo(0, 0);
+    document.getElementById("modal-close")?.focus({ preventScroll: true });
   }
 
   function closeArchiveModal() {
     const modal = document.getElementById("archive-modal");
     if (!modal || modal.hidden) return;
-    modal.hidden = true;
-    document.body.style.overflow = "";
+    modal.classList.remove("is-open");
+    modal.classList.add("is-closing");
+    const done = () => {
+      modal.hidden = true;
+      modal.classList.remove("is-closing");
+      document.body.classList.remove("no-scroll");
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    };
+    if (prefersReducedMotion()) done();
+    else setTimeout(done, 260);
   }
 
   function setupModal() {
@@ -400,6 +770,19 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeArchiveModal();
+      // Garde le focus dans la modale
+      if (e.key === "Tab" && modal && !modal.hidden) {
+        const focusables = modal.querySelectorAll("button, [href], [tabindex]:not([tabindex='-1'])");
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
   }
 
@@ -469,6 +852,7 @@
       () => {
         if (!header) return;
         header.classList.toggle("is-scrolled", window.scrollY > 40);
+        updateMobileDonate();
       },
       { passive: true }
     );
@@ -478,7 +862,7 @@
       drawer.classList.toggle("is-open", open);
       drawer.setAttribute("aria-hidden", open ? "false" : "true");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      document.body.style.overflow = open ? "hidden" : "";
+      document.body.classList.toggle("no-scroll", open);
     }
 
     toggle?.addEventListener("click", () => setDrawer(true));
@@ -487,6 +871,30 @@
     drawer?.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => setDrawer(false));
     });
+  }
+
+  // Barre de don fixe sur mobile : visible après le Hero, masquée quand la
+  // section Soutenir est à l'écran (le simulateur prend le relais).
+  let supportVisible = false;
+  function updateMobileDonate() {
+    const bar = document.getElementById("mobile-donate");
+    if (!bar) return;
+    const show = window.scrollY > window.innerHeight * 0.8 && !supportVisible;
+    bar.classList.toggle("is-visible", show);
+  }
+
+  function setupMobileDonate() {
+    const support = document.getElementById("soutenir");
+    if (support && "IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (entries) => {
+          supportVisible = entries[0].isIntersecting;
+          updateMobileDonate();
+        },
+        { threshold: 0.05 }
+      ).observe(support);
+    }
+    updateMobileDonate();
   }
 
   function setupScrollReveal() {
@@ -523,6 +931,10 @@
     }
   }
 
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -535,11 +947,39 @@
   /* ------------------------------------------------------------------------
      INIT
      ------------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------------
+     PALETTE DE COULEURS
+     data.js → meta.theme, ou ?theme=... dans l'adresse pour comparer.
+     ------------------------------------------------------------------------ */
+  const THEMES = { sable: "Sable", armenie: "Arménie", tuf: "Tuf" };
+
+  function applyTheme() {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = params.get("theme");
+    const theme = THEMES[fromUrl] ? fromUrl : THEMES[data.meta.theme] ? data.meta.theme : "sable";
+    document.documentElement.dataset.theme = theme;
+
+    if (!params.has("theme")) return;
+    const picker = document.createElement("nav");
+    picker.className = "theme-picker";
+    picker.setAttribute("aria-label", "Comparer les palettes");
+    picker.innerHTML = Object.entries(THEMES)
+      .map(([key, label]) => {
+        params.set("theme", key);
+        return `<a href="?${params.toString()}${window.location.hash}" ${key === theme ? 'aria-current="true"' : ""}>${label}</a>`;
+      })
+      .join("");
+    document.body.appendChild(picker);
+  }
+
+  applyTheme();
+
   document.addEventListener("DOMContentLoaded", () => {
     hydrateContent();
     setupArchiveFilters();
     setupModal();
     setupHeaderAndDrawer();
+    setupMobileDonate();
     setupScrollReveal();
   });
 })();

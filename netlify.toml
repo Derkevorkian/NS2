@@ -1,0 +1,12 @@
+# Netlify : publie le dossier du site tel quel (aucune étape de build).
+# Chaque pull request obtient automatiquement une adresse d'aperçu (Deploy Preview).
+[build]
+  base = ""
+  publish = "projet_yerguir_site"
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
