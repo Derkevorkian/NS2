@@ -709,10 +709,12 @@ button {
   left: 0;
   right: 0;
   z-index: 100;
-  height: var(--header-h);
+  height: calc(var(--header-h) + env(safe-area-inset-top));
   display: flex;
   align-items: center;
   padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
   background-color: color-mix(in srgb, var(--paper-warm) 85%, transparent);
   backdrop-filter: saturate(1.4) blur(14px);
   -webkit-backdrop-filter: saturate(1.4) blur(14px);
@@ -813,7 +815,7 @@ button {
   display: none;
 }
 
-@media (min-width: 420px) {
+@media (min-width: 560px) {
   .header-actions .btn-sm {
     display: inline-flex;
   }
@@ -3134,4 +3136,93 @@ button {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* ============ EN-TÊTE : logos + Instagram ============ */
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.brand-org {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.brand-org img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.header-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.social-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 44px;
+  color: var(--ink);
+  border-radius: 10px;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--transition);
+}
+.social-btn:hover,
+.social-btn:focus-visible {
+  color: var(--crimson);
+}
+.social-badge {
+  position: absolute;
+  right: 1px;
+  bottom: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 1px 2px;
+  border-radius: 3px;
+  background: var(--crimson);
+  color: #fff;
+}
+@media (min-width: 960px) {
+  .brand-cluster { gap: 12px; }
+  .brand-org { width: 40px; height: 40px; }
+  .social-btn { width: 40px; }
+}
+/* iPhone étroit : on serre sans rien couper */
+@media (max-width: 400px) {
+  .header-inner { gap: 8px; }
+  .brand-cluster { gap: 6px; }
+  .brand { gap: 6px; }
+  .brand-emblem-wrap { width: 36px; height: 36px; }
+  .brand-title { font-size: 0.8rem; letter-spacing: 0.02em; }
+  .brand-org { width: 30px; height: 30px; }
+  .social-btn { width: 32px; }
+}
+@media (max-width: 345px) {
+  .brand-text { display: none; }
+}
+
+/* iPhone / Safari : confort tactile et pas de zoom de texte */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+a, button {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.06);
+  touch-action: manipulation;
+}
+input, select, textarea {
+  font-size: max(16px, 1em);
 }
