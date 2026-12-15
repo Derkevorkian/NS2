@@ -18,11 +18,12 @@
 
 window.PROJET_YERGUIR_DATA = {
   meta: {
-    // Palette de couleurs du site : "seround" (blanc + rouge, bleu, orange
-    // du logo), "graphite" (noir & blanc adouci),
+    // Palette de couleurs du site : "seround" (blanc, rouge + orange du logo,
+    // anthracite doux), "rouge" (tout rouge), "orange" (tout orange),
+    // "graphite" (noir & blanc adouci),
     // "sable" (crème, carmin, ocre), "armenie" (ivoire, bleu nuit, rouge,
     // abricot) ou "tuf" (rose tuf, grenade, olive).
-    theme: "seround",
+    theme: "orange",
     siteName: "Projet Yerguir",
     shortName: "PY",
     organization: "FRA Nor Seround",

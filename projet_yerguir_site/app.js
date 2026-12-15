@@ -514,7 +514,7 @@
           </div>
         </article>`;
       })
-      .join("");
+      .join("") + `<div class="timeline-spacer" aria-hidden="true"></div>`;
 
     currentItems.forEach((item) => {
       const slot = track.querySelector(`[data-archive-slot="${item.id}"]`);
@@ -537,6 +537,8 @@
     });
 
     track.scrollLeft = 0;
+    lastActive = -1;
+    sizeSpacer();
     updateTimelineState();
   }
 
@@ -544,11 +546,39 @@
     return Array.from(document.querySelectorAll("#archives-track .archive-card"));
   }
 
+  // Espace en fin de piste : permet à chaque carte, même la dernière,
+  // d'arriver en tête (sinon les dernières années ne deviennent jamais actives).
+  function sizeSpacer() {
+    const track = document.getElementById("archives-track");
+    const spacer = track?.querySelector(".timeline-spacer");
+    const cards = getCards();
+    if (!track || !spacer || !cards.length) return;
+    const style = getComputedStyle(track);
+    const padL = parseFloat(style.paddingLeft) || 0;
+    const padR = parseFloat(style.paddingRight) || 0;
+    const gap = parseFloat(style.columnGap) || 0;
+    const last = cards[cards.length - 1];
+    const w = track.clientWidth - padL - padR - last.offsetWidth - gap;
+    spacer.style.width = `${Math.max(0, w)}px`;
+  }
+
+  let lastActive = -1;
+  let lockedIndex = null;
+  let lockTimer = null;
+
   function scrollToCard(index) {
     const track = document.getElementById("archives-track");
     const cards = getCards();
     const card = cards[Math.max(0, Math.min(index, cards.length - 1))];
     if (!track || !card) return;
+    // Pendant le défilement programmé, l'année visée reste active (pas de clignotement)
+    lockedIndex = cards.indexOf(card);
+    clearTimeout(lockTimer);
+    lockTimer = setTimeout(() => {
+      lockedIndex = null;
+      updateTimelineState();
+    }, 700);
+    updateTimelineState();
     const padding = parseFloat(getComputedStyle(track).paddingLeft) || 0;
     track.scrollTo({ left: card.offsetLeft - padding, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }
@@ -557,7 +587,7 @@
     const track = document.getElementById("archives-track");
     const cards = getCards();
     if (!track || !cards.length) return 0;
-    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) return cards.length - 1;
+    if (lockedIndex !== null) return lockedIndex;
     const padding = parseFloat(getComputedStyle(track).paddingLeft) || 0;
     const x = track.scrollLeft + padding;
     let best = 0;
@@ -578,10 +608,6 @@
     if (!track || !rail) return;
     const idx = activeIndex();
     const max = track.scrollWidth - track.clientWidth;
-    const ratio = max > 0 ? track.scrollLeft / max : 0;
-
-    const bar = document.getElementById("timeline-progress-bar");
-    if (bar) bar.style.transform = `scaleX(${Math.max(0.04, ratio)})`;
 
     getCards().forEach((c, i) => c.classList.toggle("is-active", i === idx));
 
@@ -592,18 +618,22 @@
       if (on) {
         stop.setAttribute("aria-current", "true");
         // garde l'année active visible dans la frise (sans faire défiler la page)
-        const left = stop.offsetLeft - rail.clientWidth / 2 + stop.clientWidth / 2;
-        if (rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left, behavior: "smooth" });
+        if (idx !== lastActive && rail.scrollWidth > rail.clientWidth) {
+          const left = stop.offsetLeft - rail.clientWidth / 2 + stop.clientWidth / 2;
+          rail.scrollTo({ left, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+        }
       } else {
         stop.removeAttribute("aria-current");
       }
     });
 
 
+    lastActive = idx;
+
     const prev = document.getElementById("timeline-prev");
     const next = document.getElementById("timeline-next");
     if (prev) prev.disabled = track.scrollLeft <= 2;
-    if (next) next.disabled = track.scrollLeft >= max - 2;
+    if (next) next.disabled = idx >= getCards().length - 1;
   }
 
   function setupTimelineControls() {
@@ -623,7 +653,14 @@
       },
       { passive: true }
     );
-    window.addEventListener("resize", updateTimelineState, { passive: true });
+    window.addEventListener(
+      "resize",
+      () => {
+        sizeSpacer();
+        updateTimelineState();
+      },
+      { passive: true }
+    );
 
     document.getElementById("timeline-prev")?.addEventListener("click", () => scrollToCard(activeIndex() - 1));
     document.getElementById("timeline-next")?.addEventListener("click", () => scrollToCard(activeIndex() + 1));
@@ -942,13 +979,25 @@
      PALETTE DE COULEURS
      data.js → meta.theme, ou ?theme=... dans l'adresse pour comparer.
      ------------------------------------------------------------------------ */
-  const THEMES = { seround: "Nor Seround", graphite: "Graphite", sable: "Sable", armenie: "Arménie", tuf: "Tuf" };
+  const THEMES = {
+    seround: "Rouge + orange",
+    rouge: "Tout rouge",
+    orange: "Tout orange",
+    graphite: "Graphite",
+    sable: "Sable",
+    armenie: "Arménie",
+    tuf: "Tuf"
+  };
+  // Variantes de « seround » à une seule couleur d'accent
+  const ACCENTS = { rouge: "seround", orange: "seround" };
 
   function applyTheme() {
     const params = new URLSearchParams(window.location.search);
     const fromUrl = params.get("theme");
     const theme = THEMES[fromUrl] ? fromUrl : THEMES[data.meta.theme] ? data.meta.theme : "seround";
-    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.theme = ACCENTS[theme] || theme;
+    if (ACCENTS[theme]) document.documentElement.dataset.accent = theme;
+    else delete document.documentElement.dataset.accent;
 
     if (!params.has("theme")) return;
     const picker = document.createElement("nav");
