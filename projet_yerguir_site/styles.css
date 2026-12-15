@@ -3077,3 +3077,29 @@ button {
     transform: none;
   }
 }
+
+/* Voile : sur ordinateur, le simulateur passe à gauche et le texte à droite,
+   pour que le motif, collé au bord droit, se voie bien */
+@media (min-width: 960px) {
+  [data-theme="seround"][data-artsakh="voile"] .support-layout {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+  [data-theme="seround"][data-artsakh="voile"] .support-intro {
+    order: 2;
+  }
+  [data-theme="seround"][data-artsakh="voile"] #donate-simulator {
+    order: 1;
+  }
+  [data-theme="seround"][data-artsakh="voile"] .support-section::after {
+    width: calc(50vw - 40px);
+  }
+}
+
+/* Voile sur mobile : le motif se place derrière le texte, au-dessus du simulateur */
+@media (max-width: 959px) {
+  [data-theme="seround"][data-artsakh="voile"] .support-section::after {
+    top: 0;
+    bottom: auto;
+    height: min(40%, 130vw);
+  }
+}
