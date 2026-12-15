@@ -23,7 +23,7 @@ window.PROJET_YERGUIR_DATA = {
     // "graphite" (noir & blanc adouci),
     // "sable" (crème, carmin, ocre), "armenie" (ivoire, bleu nuit, rouge,
     // abricot) ou "tuf" (rose tuf, grenade, olive).
-    theme: "seround",
+    theme: "orange",
     siteName: "Projet Yerguir",
     shortName: "PY",
     organization: "FRA Nor Seround",
