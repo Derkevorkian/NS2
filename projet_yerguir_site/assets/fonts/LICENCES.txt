@@ -1,0 +1,5 @@
+Polices hébergées localement (aucun appel à Google Fonts) :
+- Fraunces — Undercase Type, SIL Open Font License 1.1
+- Inter — Rasmus Andersson, SIL Open Font License 1.1
+- Noto Sans Armenian — Google, SIL Open Font License 1.1
+Texte de la licence : https://openfontlicense.org

@@ -35,7 +35,6 @@ window.PROJET_YERGUIR_DATA = {
     // REMPLACEZ "#helloasso" PAR VOTRE LIEN HELLOASSO EXACT
     // Exemple : "https://www.helloasso.com/associations/nor-seround/collectes/projet-yerguir"
     helloAsso: "#helloasso",
-    helloAssoLabel: "Soutenir sur HelloAsso",
     instagramProjetYerguir: "https://www.instagram.com/fra_norseround/",
     instagramNorSeround: "https://www.instagram.com/fra_norseround/",
     norSeroundSite: "https://norseround.com/",
@@ -68,6 +67,9 @@ window.PROJET_YERGUIR_DATA = {
   // Collez ici 1 à 3 URLs de publications ou Reels Instagram publics, ex :
   // "https://www.instagram.com/p/XXXXXXXXXXX/"
   // Si le tableau reste vide [], un bandeau éditorial renvoie vers Instagram.
+  // ATTENTION : intégrer des posts charge Instagram (Meta), qui dépose des
+  // cookies. Il faudrait alors ajouter un bandeau de consentement et mettre à
+  // jour cookies.html et confidentialite.html.
   // ==========================================================================
   instagram: {
     handle: "@fra_norseround",
@@ -139,12 +141,12 @@ window.PROJET_YERGUIR_DATA = {
   },
 
   support: {
-    eyebrow: "02 · SOUTENIR SUR HELLOASSO",
+    eyebrow: "02 · SOUTENIR",
     title: "Votre don transforme une promesse en séjour concret.",
     description:
-      "Le Projet Yerguir repose intégralement sur la générosité de nos donateurs, des familles et des partenaires associatifs. Grâce à la plateforme sécurisée HelloAsso (sans frais bancaires pour l'association), chaque contribution finance directement les activités, les repas, les transports et le matériel pour les enfants.",
+      "Le Projet Yerguir repose intégralement sur la générosité de nos donateurs, des familles et des partenaires associatifs. Grâce à une plateforme de paiement sécurisée, sans frais pour l'association, chaque contribution finance directement les activités, les repas, les transports et le matériel pour les enfants.",
     cerfaNote:
-      "Grâce au cadre associatif d'intérêt général, vos dons ouvrent droit à une réduction d'impôt de 66 %, dans la limite de 20 % du revenu imposable. Un reçu fiscal vous est envoyé automatiquement par HelloAsso.",
+      "Grâce au cadre associatif d'intérêt général, vos dons ouvrent droit à une réduction d'impôt de 66 %, dans la limite de 20 % du revenu imposable. Un reçu fiscal vous est envoyé automatiquement après votre don.",
     // ------------------------------------------------------------------------
     // SIMULATEUR DE DON
     // presets : cartes cliquables. defaultAmount : montant sélectionné au départ.
@@ -175,11 +177,11 @@ window.PROJET_YERGUIR_DATA = {
           impact: "Assure la prise en charge complète de 5 enfants (repas, sorties pédagogiques et encadrement).",
           children: 5,
           featured: true,
-          badge: "Fort impact"
+          badge: "Conseillé"
         }
       ]
     },
-    ctaLabel: "Faire un don sur HelloAsso",
+    ctaLabel: "Faire un don",
     ctaSubtext: "Paiement 100 % sécurisé · Reçu fiscal automatique"
   },
 
@@ -201,7 +203,7 @@ window.PROJET_YERGUIR_DATA = {
       { label: "Période prévisionnelle", value: "Été 2027 (à confirmer)" },
       { label: "Territoire ciblé", value: "Arménie — Région en cours de sélection" },
       { label: "Bénéficiaires", value: "Enfants & jeunesse locale / déplacée" },
-      { label: "Ouverture des dons", value: "Campagne HelloAsso 2027 à venir" }
+      { label: "Ouverture des dons", value: "Campagne de dons 2027 à venir" }
     ],
     roadmap: [
       { step: "T4 2026", label: "Bilan des actions 2026 & évaluation des besoins locaux" },
@@ -272,7 +274,7 @@ window.PROJET_YERGUIR_DATA = {
       summary:
         "Suite au déracinement massif de septembre 2023, le Projet Yerguir a réorienté ses actions vers l'accueil d'urgence, l'équipement d'espaces jeunesse et le soutien hivernal.",
       fullDescription:
-        "En réponse à la crise humanitaire de l'automne 2023, le Projet Yerguir a déployé une mobilisation exceptionnelle. Les fonds collectés via HelloAsso et lors d'événements caritatifs en France ont permis d'équiper des espaces d'accueil périscolaires, d'organiser des ateliers créatifs pour les enfants arrivant en Arménie et de maintenir les visites solidaires.",
+        "En réponse à la crise humanitaire de l'automne 2023, le Projet Yerguir a déployé une mobilisation exceptionnelle. Les fonds collectés en ligne et lors d'événements caritatifs en France ont permis d'équiper des espaces d'accueil périscolaires, d'organiser des ateliers créatifs pour les enfants arrivant en Arménie et de maintenir les visites solidaires.",
       highlights: [
         "Réorientation rapide des ressources vers l'accueil des familles déplacées",
         "Équipement de salles d'activités et dons de matériel éducatif",
@@ -431,6 +433,6 @@ window.PROJET_YERGUIR_DATA = {
 
   footer: {
     legalNote:
-      "Projet Yerguir est un programme humanitaire et de solidarité en Arménie depuis 2001, porté avec le soutien de la FRA Nor Seround (association loi 1901). Les dons collectés sur HelloAsso sont dédiés au financement des actions sur le terrain."
+      "Projet Yerguir est un programme humanitaire et de solidarité en Arménie depuis 2001, porté avec le soutien de la FRA Nor Seround (association loi 1901). Les dons collectés en ligne sont dédiés au financement des actions sur le terrain."
   }
 };
