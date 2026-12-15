@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projet Yerguir — Solidarité &amp; Jeunesse en Arménie</title>
+  <meta
+    name="description"
+    content="Projet Yerguir : programme humanitaire et de solidarité en Arménie depuis 2001. Découvrez notre mission, soutenez sur HelloAsso, explorez nos archives et préparez l'édition 2027."
+  />
+
+  <!-- Editorial Typography Pairing (Haïastan Media × Projet Yerguir) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Grain texture overlay for editorial print depth -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. HEADER & STICKY NAVIGATION (Identité principale : Projet Yerguir)  -->
+  <!-- ===================================================================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Projet Yerguir — Accueil">
+        <span class="brand-emblem-wrap">
+          <img
+            id="header-logo"
+            src="./assets/badge-yerguir.jpg"
+            alt="Logo Projet Yerguir"
+            class="brand-emblem"
+          />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">PROJET YERGUIR</span>
+          <span class="brand-sub">SOLIDARITÉ · ARMÉNIE</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#projet" class="nav-link">Le Projet</a>
+        <a href="#soutenir" class="nav-link">Soutenir (HelloAsso)</a>
+        <a href="#py-2027" class="nav-link">PY 2027</a>
+        <a href="#archives" class="nav-link">Archives</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#helloasso" class="btn btn-primary btn-sm js-helloasso-link">
+          <span>Faire un don</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M7 17L17 7M17 7H8M17 7V16" />
+          </svg>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Ouvrir le menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-header">
+        <span class="mono-tag">MENU · PROJET YERGUIR</span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Fermer le menu">&times;</button>
+      </div>
+      <nav class="mobile-nav-links" aria-label="Navigation mobile">
+        <a href="#projet" class="mobile-link">01 · Le Projet</a>
+        <a href="#soutenir" class="mobile-link">02 · Soutenir (HelloAsso)</a>
+        <a href="#py-2027" class="mobile-link">03 · PY 2027</a>
+        <a href="#archives" class="mobile-link">04 · Archives</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="#helloasso" class="btn btn-primary btn-block js-helloasso-link">
+          Faire un don sur HelloAsso
+        </a>
+        <p class="mobile-org-note">Programme humanitaire en Arménie depuis 2001 · Avec le soutien de la FRA Nor Seround.</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- HERO SECTION                                                        -->
+    <!-- =================================================================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img
+          id="hero-bg-img"
+          src="./assets/hero-ararat.jpg"
+          alt="Hauts plateaux d'Arménie et mont Ararat au crépuscule"
+          class="hero-bg"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-top-bar" data-reveal>
+          <div class="hero-logo-lockup">
+            <img
+              id="hero-logo-badge"
+              src="./assets/badge-yerguir.jpg"
+              alt="Emblème officiel Projet Yerguir"
+              class="hero-logo-img"
+            />
+          </div>
+          <span class="eyebrow-pill" id="hero-eyebrow">PROGRAMME HUMANITAIRE · DEPUIS 2001</span>
+          <span class="armenian-script" id="hero-armenian">Երկիր Ծրագիր</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title" data-reveal>
+          Projet <span class="serif-italic">Yerguir</span>
+        </h1>
+
+        <p class="hero-subtitle" id="hero-subtitle" data-reveal></p>
+
+        <div class="hero-ctas" data-reveal>
+          <a href="#projet" class="btn btn-outline-light btn-lg" id="hero-primary-cta">
+            <span>Découvrir le projet</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+          </a>
+          <a href="#helloasso" class="btn btn-primary btn-lg js-helloasso-link" id="hero-secondary-cta">
+            <span>Faire un don</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M7 17L17 7M17 7H8M17 7V16" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-meta-strip" id="hero-meta-strip" data-reveal></div>
+      </div>
+
+      <!-- Subtle Armenian tricolor editorial rule -->
+      <div class="tricolor-rule" aria-hidden="true">
+        <span class="tri-red"></span>
+        <span class="tri-blue"></span>
+        <span class="tri-ochre"></span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. SECTION "QU'EST-CE QUE LE PROJET YERGIR ?"                     -->
+    <!-- =================================================================== -->
+    <section class="section section-paper" id="projet" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="mono-tag accent-crimson" id="about-eyebrow">01 · LE PROJET</span>
+          <h2 class="section-title" id="about-title"></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story" data-reveal>
+            <p class="lead-text" id="about-lead"></p>
+            <div class="prose-stack" id="about-paragraphs"></div>
+
+            <blockquote class="editorial-quote" id="about-quote">
+              <p id="about-quote-text"></p>
+              <footer id="about-quote-author"></footer>
+            </blockquote>
+          </div>
+
+          <div class="about-visual-col" data-reveal>
+            <figure class="editorial-frame">
+              <div class="photo-slot photo-slot-4x3" id="mission-photo-slot">
+                <img
+                  id="mission-photo"
+                  src=""
+                  alt="Enfants et animateurs bénévoles lors d'un Jampar du Projet Yerguir en Arménie"
+                  loading="lazy"
+                />
+                <div class="photo-placeholder" aria-hidden="true">
+                  <span class="mono-tag">PHOTO DE TERRAIN · À AJOUTER</span>
+                  <p class="placeholder-title">Jampars &amp; actions en Arménie</p>
+                  <code class="placeholder-path">assets/photos/mission.jpg</code>
+                </div>
+              </div>
+              <figcaption class="frame-caption">
+                <span class="mono-tag">TERRAIN · ARMÉNIE</span>
+                <span>Camps d'été (Jampars) &amp; actions solidaires encadrés par la jeunesse bénévole.</span>
+              </figcaption>
+            </figure>
+
+            <div class="heritage-card">
+              <img
+                id="badge-yerguir-img"
+                src="./assets/badge-yerguir.jpg"
+                alt="Identité officielle Projet Yerguir"
+                class="heritage-badge-img"
+                loading="lazy"
+              />
+              <div class="heritage-card-body">
+                <span class="mono-tag">IDENTITÉ DU PROJET</span>
+                <p>
+                  L'emblème aux quatre cercles incarne les piliers du Projet Yerguir : l'abri &amp; l'éducation, l'enfance, la terre arménienne et la flamme d'engagement.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Numbers Strip -->
+        <div class="stats-bar" id="about-stats" data-reveal></div>
+
+        <!-- 3 Editorial Pillars -->
+        <div class="pillars-grid" id="about-pillars" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. SECTION "SOUTENIR LE PROJET" (LIEN HELLOASSO)                    -->
+    <!-- =================================================================== -->
+    <section class="section section-obsidian support-section" id="soutenir" aria-labelledby="support-title">
+      <div id="helloasso" class="anchor-offset" aria-hidden="true"></div>
+      <div class="container">
+        <div class="support-layout">
+          <div class="support-intro" data-reveal>
+            <span class="mono-tag accent-ochre" id="support-eyebrow">02 · SOUTENIR SUR HELLOASSO</span>
+            <h2 class="section-title text-light" id="support-title"></h2>
+            <p class="support-desc" id="support-desc"></p>
+
+            <div class="cerfa-box">
+              <div class="cerfa-badge">66 % DÉDUCTIBLE</div>
+              <p id="support-cerfa"></p>
+            </div>
+
+            <div class="support-cta-group">
+              <a href="#helloasso" class="btn btn-primary btn-xl js-helloasso-link" id="support-main-cta">
+                <span id="support-cta-label">Faire un don sur HelloAsso</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H8M17 7V16" />
+                </svg>
+              </a>
+              <span class="cta-subtext" id="support-cta-subtext"></span>
+            </div>
+
+            <!-- Helpful notice when HelloAsso is still set to placeholder #helloasso -->
+            <div class="placeholder-notice" id="helloasso-notice" hidden>
+              <strong>Lien placeholder actif :</strong> remplacez <code>links.helloAsso</code> dans <code>data.js</code> par votre URL officielle HelloAsso pour activer la redirection directe.
+            </div>
+          </div>
+
+          <div class="support-tiers" id="support-tiers" data-reveal></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. SECTION "PROJET YERGIR 2027" (ÉDITION À VENIR / ESPACE ÉVOLUTIF) -->
+    <!-- =================================================================== -->
+    <section class="section section-cream teaser-section" id="py-2027" aria-labelledby="teaser-title">
+      <div class="container">
+        <div class="teaser-card">
+          <div class="teaser-top" data-reveal>
+            <div class="teaser-header-meta">
+              <span class="mono-tag accent-crimson" id="teaser-eyebrow">03 · HORIZON 2027</span>
+              <span class="status-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span id="teaser-badge">À VENIR · ÉDITION 2027</span>
+              </span>
+            </div>
+            <h2 class="section-title teaser-heading" id="teaser-title"></h2>
+            <p class="teaser-subtitle" id="teaser-subtitle"></p>
+          </div>
+
+          <div class="teaser-grid">
+            <div class="teaser-copy" data-reveal>
+              <div class="teaser-textbox">
+                <p class="lead-text" id="teaser-summary"></p>
+                <p class="teaser-placeholder-copy" id="teaser-details"></p>
+              </div>
+
+              <div class="teaser-specs" id="teaser-highlights"></div>
+            </div>
+
+            <div class="teaser-media-col" data-reveal>
+              <figure class="editorial-frame teaser-frame">
+                <div class="photo-slot photo-slot-16x10" id="teaser-photo-slot">
+                  <img
+                    id="teaser-photo"
+                    src=""
+                    alt="Aperçu visuel Projet Yerguir 2027"
+                    loading="lazy"
+                  />
+                  <div class="photo-placeholder" aria-hidden="true">
+                    <span class="mono-tag">VISUEL PY 2027 · À AJOUTER</span>
+                    <p class="placeholder-title">Affiche ou photo d'annonce 2027</p>
+                    <code class="placeholder-path">assets/photos/py-2027.jpg</code>
+                  </div>
+                </div>
+                <figcaption class="frame-caption dark-caption">
+                  <span class="mono-tag" id="teaser-status-label">PHASE ACTUELLE</span>
+                  <span id="teaser-status-value"></span>
+                </figcaption>
+              </figure>
+
+              <div class="roadmap-box">
+                <span class="mono-tag">FEUILLE DE ROUTE PRÉVISIONNELLE</span>
+                <ol class="roadmap-list" id="teaser-roadmap"></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. SECTION "ARCHIVES — LES ANCIENS PY" (2025 → 2001)                -->
+    <!-- =================================================================== -->
+    <section class="section section-paper archives-section" id="archives" aria-labelledby="archives-title">
+      <div class="container">
+        <div class="archives-head" data-reveal>
+          <div>
+            <span class="mono-tag accent-crimson">04 · MÉMOIRE DU TERRAIN (2001 — 2025)</span>
+            <h2 class="section-title" id="archives-title">Archives — Les anciens PY</h2>
+            <p class="section-intro">
+              Plus de deux décennies de solidarité continue entre diaspora et Arménie. Cliquez sur une édition pour consulter son compte-rendu détaillé.
+            </p>
+          </div>
+
+          <div class="archive-filters" role="tablist" aria-label="Filtrer les archives">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+              Toutes (2001–2025)
+            </button>
+            <button type="button" class="filter-btn" data-filter="ete" role="tab" aria-selected="false">
+              Été · Jampars
+            </button>
+            <button type="button" class="filter-btn" data-filter="hiver" role="tab" aria-selected="false">
+              Hiver · Solidarité
+            </button>
+            <button type="button" class="filter-btn" data-filter="rehabilitation" role="tab" aria-selected="false">
+              Urgence &amp; Soutien
+            </button>
+            <button type="button" class="filter-btn" data-filter="historique" role="tab" aria-selected="false">
+              Avant 2022
+            </button>
+          </div>
+        </div>
+
+        <div class="archives-grid" id="archives-grid" data-reveal></div>
+
+        <!-- Instagram Terrain Feed / Strip -->
+        <div class="instagram-strip" id="instagram-strip" data-reveal></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 6. FOOTER (Projet Yerguir en principal, Nor Seround en soutien discret) -->
+  <!-- ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="footer-brand">
+            <img
+              id="footer-primary-logo"
+              src="./assets/badge-yerguir.jpg"
+              alt="Logo Projet Yerguir"
+              class="footer-logo-yerguir"
+              loading="lazy"
+            />
+            <div>
+              <p class="footer-org">PROJET YERGIR</p>
+              <p class="footer-suborg">Solidarité &amp; Jeunesse en Arménie · Depuis 2001</p>
+            </div>
+          </div>
+          <p class="footer-tagline" id="footer-tagline"></p>
+
+          <div class="footer-supporter">
+            <img
+              id="footer-org-logo"
+              src="./assets/logo-nor-seround.jpg"
+              alt="Sceau FRA Nor Seround"
+              class="footer-supporter-logo"
+              loading="lazy"
+            />
+            <span>Porté avec le soutien de la <strong>FRA Nor Seround</strong></span>
+          </div>
+        </div>
+
+        <div class="footer-nav-col">
+          <span class="mono-tag">NAVIGATION</span>
+          <ul class="footer-links">
+            <li><a href="#projet">Le Projet</a></li>
+            <li><a href="#soutenir">Soutenir sur HelloAsso</a></li>
+            <li><a href="#py-2027">Projet Yerguir 2027</a></li>
+            <li><a href="#archives">Archives (2001–2025)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <span class="mono-tag">RÉSEAUX &amp; MÉDIAS</span>
+          <ul class="footer-links">
+            <li>
+              <a id="footer-ig-py" href="#" target="_blank" rel="noopener noreferrer">
+                Instagram · @fra_norseround
+              </a>
+            </li>
+            <li>
+              <a id="footer-norseround" href="#" target="_blank" rel="noopener noreferrer">
+                FRA Nor Seround (norseround.com)
+              </a>
+            </li>
+            <li>
+              <a id="footer-haiastan" href="#" target="_blank" rel="noopener noreferrer">
+                Haïastan Média (haiastan.org)
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-cta-col">
+          <span class="mono-tag">AGIR MAINTENANT</span>
+          <p class="footer-cta-copy">Chaque contribution renforce notre présence sur le terrain auprès des enfants en Arménie.</p>
+          <a href="#helloasso" class="btn btn-primary btn-block js-helloasso-link">
+            Faire un don sur HelloAsso
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-legal" id="footer-legal"></p>
+        <p class="footer-copy">&copy; <span id="current-year">2026</span> Projet Yerguir. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DÉTAILS ARCHIVE                                                 -->
+  <!-- ===================================================================== -->
+  <div class="modal-backdrop" id="archive-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Fermer la fenêtre">&times;</button>
+      <div class="modal-media">
+        <div class="photo-slot photo-slot-16x9" id="modal-photo-slot">
+          <img id="modal-img" src="" alt="" />
+          <div class="photo-placeholder photo-placeholder-dark" aria-hidden="true">
+            <span class="mono-tag">ARCHIVE PHOTO · À AJOUTER</span>
+            <p class="placeholder-title" id="modal-placeholder-label"></p>
+            <code class="placeholder-path" id="modal-placeholder-path"></code>
+          </div>
+        </div>
+        <span class="modal-year-badge" id="modal-year"></span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="mono-tag accent-crimson" id="modal-season"></span>
+          <span class="modal-region" id="modal-region"></span>
+        </div>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-desc" id="modal-desc"></p>
+
+        <div class="modal-highlights-wrap">
+          <span class="mono-tag">ACTIONS CLÉS SUR LE TERRAIN</span>
+          <ul class="modal-highlights" id="modal-highlights"></ul>
+        </div>
+
+        <div class="modal-impact-banner" id="modal-impact"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Central Data & Application Scripts -->
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+# =============================================================================
+# Projet Yerguir — durcissement Apache (hébergement mutualisé)
+# À n'utiliser qu'une fois le certificat HTTPS actif (sinon la redirection boucle).
+# =============================================================================
+Options -Indexes -Includes -ExecCGI -MultiViews
+ServerSignature Off
+FileETag None
+AddDefaultCharset UTF-8
+ErrorDocument 403 /404.html
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+
+# Types de fichiers servis (aucun script serveur n'est exécuté)
+RemoveHandler .php .phtml .php5 .pl .py .cgi .sh
+RemoveType .php .phtml .php5 .pl .py .cgi .sh
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType text/plain .txt
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # HTTPS obligatoire
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Seules les lectures sont autorisées (site 100 % statique)
+  RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)$
+  RewriteRule ^ - [R=405,L]
+  # Fichiers cachés interdits, sauf /.well-known/
+  RewriteRule "(^|/)\.(?!well-known/)" - [F]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests"
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Permissions-Policy "accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Embedder-Policy "require-corp"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set Origin-Agent-Cluster "?1"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  Header always set X-DNS-Prefetch-Control "off"
+  Header always unset X-Powered-By
+  Header always unset Server
+
+  <FilesMatch "\.(html|js|css|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpg|png|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.svg$">
+    Header always set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+  </FilesMatch>
+</IfModule>
+
+# Fichiers de configuration jamais servis
+<FilesMatch "^(_headers|\.htaccess|\.htpasswd)$">
+  Require all denied
+</FilesMatch>

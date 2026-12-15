@@ -1,0 +1,15 @@
+# Dossier sécurité/hébergement : à garder hors du dépôt (voir README)
+hebergement/
+
+# Archives et secrets éventuels
+*.zip
+.env
+.env.*
+.htpasswd
+*.pem
+*.key
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
