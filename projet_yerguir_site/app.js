@@ -947,6 +947,33 @@
   /* ------------------------------------------------------------------------
      INIT
      ------------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------------
+     PALETTE DE COULEURS
+     data.js → meta.theme, ou ?theme=... dans l'adresse pour comparer.
+     ------------------------------------------------------------------------ */
+  const THEMES = { sable: "Sable", armenie: "Arménie", tuf: "Tuf" };
+
+  function applyTheme() {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = params.get("theme");
+    const theme = THEMES[fromUrl] ? fromUrl : THEMES[data.meta.theme] ? data.meta.theme : "sable";
+    document.documentElement.dataset.theme = theme;
+
+    if (!params.has("theme")) return;
+    const picker = document.createElement("nav");
+    picker.className = "theme-picker";
+    picker.setAttribute("aria-label", "Comparer les palettes");
+    picker.innerHTML = Object.entries(THEMES)
+      .map(([key, label]) => {
+        params.set("theme", key);
+        return `<a href="?${params.toString()}${window.location.hash}" ${key === theme ? 'aria-current="true"' : ""}>${label}</a>`;
+      })
+      .join("");
+    document.body.appendChild(picker);
+  }
+
+  applyTheme();
+
   document.addEventListener("DOMContentLoaded", () => {
     hydrateContent();
     setupArchiveFilters();

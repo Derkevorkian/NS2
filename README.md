@@ -7,4 +7,6 @@ Le site est dans le dossier `projet_yerguir_site/`. Pour le voir, ouvrir `projet
 - **Photo du Hero** : déposer la photo du monument « Nous sommes nos montagnes » (Tatik-Papik) sous `projet_yerguir_site/assets/hero-tatik-papik.jpg` et renseigner son crédit dans `assets.heroCredit`. Tant qu'elle manque, l'ancienne photo s'affiche.
 - **Photos de terrain et d'archives** : voir `projet_yerguir_site/assets/photos/README.txt`.
 - **Années clés de la frise** : `key: true` sur une édition dans `archives`.
+- **Palette de couleurs** : `meta.theme` dans `data.js` (`"sable"`, `"armenie"` ou `"tuf"`). Pour comparer en direct, ajouter `?theme=sable` à l'adresse : un petit sélecteur apparaît en bas de page.
+- **Aperçu en ligne** : `netlify.toml` publie `projet_yerguir_site/` sur Netlify. Une fois le dépôt relié à Netlify, chaque push sur `main` met le site à jour et chaque pull request reçoit sa propre adresse d'aperçu.
 - **Dossier `hebergement/`** (sécurité, nginx, DNS) : il reste volontairement hors du dépôt et ne doit jamais être publié.

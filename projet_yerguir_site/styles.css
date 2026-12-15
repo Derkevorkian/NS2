@@ -56,6 +56,90 @@
   --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.33 0 0 0 0 0.2 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* --------------------------------------------------------------------------
+   PALETTES DE COULEURS (choisir dans data.js → meta.theme,
+   ou tester dans le navigateur avec ?theme=sable | armenie | tuf)
+   -------------------------------------------------------------------------- */
+
+/* B · « Arménie » : ivoire, bleu nuit, rouge drapeau et abricot */
+[data-theme="armenie"] {
+  --paper: #f5f3ee;
+  --paper-warm: #fbfaf6;
+  --sand: #e7ebf2;
+  --sand-deep: #ccd5e3;
+  --card: #ffffff;
+  --ink: #18203a;
+  --ink-soft: #2e3754;
+  --ink-muted: #5b6380;
+  --ink-faint: #8f96ad;
+  --crimson: #c8102e;
+  --crimson-hover: #a00c24;
+  --crimson-tint: #fbe3e6;
+  --ochre: #e89a00;
+  --ochre-soft: #f2b733;
+  --ochre-ink: #8a5800;
+  --ochre-tint: #fdf0cc;
+  --cobalt: #0033a0;
+  --line: rgba(24, 32, 58, 0.12);
+  --line-strong: rgba(24, 32, 58, 0.22);
+}
+
+/* C · « Tuf » : rose de la pierre de tuf d'Erevan, grenade et olive */
+[data-theme="tuf"] {
+  --paper: #f6ebe5;
+  --paper-warm: #fbf4ef;
+  --sand: #edd6ca;
+  --sand-deep: #ddb9a8;
+  --card: #fffaf6;
+  --ink: #2b1c1b;
+  --ink-soft: #47302d;
+  --ink-muted: #7b5d57;
+  --ink-faint: #a88a83;
+  --crimson: #9b1b30;
+  --crimson-hover: #7c1426;
+  --crimson-tint: #f5dde0;
+  --ochre: #6e7d3a;
+  --ochre-soft: #8f9e57;
+  --ochre-ink: #4d5826;
+  --ochre-tint: #e7ead3;
+  --line: rgba(43, 28, 27, 0.12);
+  --line-strong: rgba(43, 28, 27, 0.22);
+}
+
+/* Petit sélecteur de palette (visible seulement avec ?theme= dans l'adresse) */
+.theme-picker {
+  position: fixed;
+  left: 12px;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  z-index: 95;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-md);
+}
+
+.theme-picker a {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.theme-picker a[aria-current="true"] {
+  background: var(--crimson);
+  color: #fff;
+}
+
+@media (min-width: 960px) {
+  .theme-picker {
+    bottom: 16px;
+  }
+}
+
 @media (min-width: 768px) {
   :root {
     --gutter: 32px;
@@ -259,13 +343,13 @@ button {
 .btn-primary {
   background-color: var(--crimson);
   color: #fff;
-  box-shadow: 0 12px 26px -12px rgba(184, 29, 36, 0.7);
+  box-shadow: 0 12px 26px -12px color-mix(in srgb, var(--crimson) 70%, transparent);
 }
 
 .btn-primary:hover {
   background-color: var(--crimson-hover);
   transform: translateY(-2px);
-  box-shadow: 0 18px 32px -14px rgba(184, 29, 36, 0.75);
+  box-shadow: 0 18px 32px -14px color-mix(in srgb, var(--crimson) 75%, transparent);
 }
 
 .btn-primary:active {
@@ -343,8 +427,8 @@ button {
   text-align: center;
   padding: 20px;
   background:
-    radial-gradient(circle at 20% 15%, rgba(227, 154, 75, 0.22), transparent 55%),
-    radial-gradient(circle at 85% 90%, rgba(184, 29, 36, 0.1), transparent 50%),
+    radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--ochre-soft) 22%, transparent), transparent 55%),
+    radial-gradient(circle at 85% 90%, color-mix(in srgb, var(--crimson) 10%, transparent), transparent 50%),
     var(--paper-texture),
     var(--sand);
   color: var(--ink-muted);
@@ -1054,8 +1138,8 @@ button {
    ========================================================================== */
 .support-section {
   background:
-    radial-gradient(circle at 88% 12%, rgba(184, 29, 36, 0.1), transparent 42%),
-    radial-gradient(circle at 8% 92%, rgba(227, 154, 75, 0.22), transparent 45%),
+    radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--crimson) 10%, transparent), transparent 42%),
+    radial-gradient(circle at 8% 92%, color-mix(in srgb, var(--ochre-soft) 22%, transparent), transparent 45%),
     var(--sand);
 }
 
@@ -1168,7 +1252,7 @@ button {
 }
 
 .amount-card:hover {
-  border-color: rgba(184, 29, 36, 0.45);
+  border-color: color-mix(in srgb, var(--crimson) 45%, transparent);
   transform: translateY(-2px);
 }
 
@@ -1382,7 +1466,7 @@ button {
 }
 
 .result-bar-deduction {
-  background: repeating-linear-gradient(-45deg, var(--ochre-soft) 0 6px, #ebb47a 6px 12px);
+  background: repeating-linear-gradient(-45deg, var(--ochre-soft) 0 6px, var(--ochre-tint) 6px 12px);
   transition: width 0.5s var(--ease);
 }
 
@@ -1974,12 +2058,12 @@ button {
 
 .archive-card:hover {
   transform: translateY(-6px) rotate(-0.4deg);
-  border-color: rgba(184, 29, 36, 0.5);
+  border-color: color-mix(in srgb, var(--crimson) 50%, transparent);
   box-shadow: var(--shadow-lg);
 }
 
 .archive-card.is-active {
-  border-color: rgba(184, 29, 36, 0.4);
+  border-color: color-mix(in srgb, var(--crimson) 40%, transparent);
 }
 
 /* Grand millésime en filigrane */
@@ -1994,12 +2078,12 @@ button {
   line-height: 1;
   letter-spacing: -0.03em;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(184, 29, 36, 0.08);
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--crimson) 8%, transparent);
   pointer-events: none;
 }
 
 .archive-card.is-key .archive-ghost-year {
-  -webkit-text-stroke-color: rgba(201, 118, 42, 0.2);
+  -webkit-text-stroke-color: color-mix(in srgb, var(--ochre) 20%, transparent);
   font-size: 8rem;
 }
 

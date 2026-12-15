@@ -18,6 +18,9 @@
 
 window.PROJET_YERGUIR_DATA = {
   meta: {
+    // Palette de couleurs du site : "sable" (crème, carmin, ocre),
+    // "armenie" (ivoire, bleu nuit, rouge, abricot) ou "tuf" (rose tuf, grenade, olive).
+    theme: "sable",
     siteName: "Projet Yerguir",
     shortName: "PY",
     organization: "FRA Nor Seround",
