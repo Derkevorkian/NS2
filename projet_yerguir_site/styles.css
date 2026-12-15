@@ -396,7 +396,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 12px);
+  scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top) + 12px);
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -953,7 +953,7 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: calc(var(--header-h) + 40px) 0 44px;
+  padding: calc(var(--header-h) + env(safe-area-inset-top) + 40px) 0 44px;
   background-color: var(--sand);
   color: #fff;
   overflow: hidden;
@@ -3138,18 +3138,31 @@ button {
   height: auto;
 }
 
-/* ============ EN-TÊTE : logos + Instagram ============ */
+/* ============ EN-TÊTE : logo PY + titre + logo Nor Seround, une seule ligne ============ */
+.header-inner {
+  flex-wrap: nowrap;
+}
 .brand-cluster {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
+  flex: 0 1 auto;
+}
+.brand-cluster .brand {
+  flex-wrap: nowrap;
+}
+.brand-cluster .brand-emblem-wrap,
+.brand-org {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
 }
 .brand-org {
   display: inline-flex;
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
+  align-items: center;
+  justify-content: center;
   border-radius: 8px;
   overflow: hidden;
   background: #fff;
@@ -3160,58 +3173,16 @@ button {
   height: 100%;
   object-fit: contain;
 }
-.header-social {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  flex-shrink: 0;
-}
-.social-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 44px;
-  color: var(--ink);
-  border-radius: 10px;
-  -webkit-tap-highlight-color: transparent;
-  transition: color var(--transition);
-}
-.social-btn:hover,
-.social-btn:focus-visible {
-  color: var(--crimson);
-}
-.social-badge {
-  position: absolute;
-  right: 1px;
-  bottom: 7px;
-  font-family: var(--font-mono);
-  font-size: 0.5rem;
-  font-weight: 700;
-  line-height: 1;
-  padding: 1px 2px;
-  border-radius: 3px;
-  background: var(--crimson);
-  color: #fff;
-}
-@media (min-width: 960px) {
-  .brand-cluster { gap: 12px; }
-  .brand-org { width: 40px; height: 40px; }
-  .social-btn { width: 40px; }
-}
-/* iPhone étroit : on serre sans rien couper */
 @media (max-width: 400px) {
   .header-inner { gap: 8px; }
-  .brand-cluster { gap: 6px; }
-  .brand { gap: 6px; }
-  .brand-emblem-wrap { width: 36px; height: 36px; }
-  .brand-title { font-size: 0.8rem; letter-spacing: 0.02em; }
-  .brand-org { width: 30px; height: 30px; }
-  .social-btn { width: 32px; }
+  .brand-cluster { gap: 8px; }
+  .brand { gap: 8px; }
+  .brand-cluster .brand-emblem-wrap,
+  .brand-org { width: 36px; height: 36px; flex-basis: 36px; }
+  .brand-title { font-size: 0.82rem; letter-spacing: 0.02em; }
 }
-@media (max-width: 345px) {
-  .brand-text { display: none; }
+@media (max-width: 330px) {
+  .brand-title { font-size: 0.74rem; letter-spacing: 0; }
 }
 
 /* iPhone / Safari : confort tactile et pas de zoom de texte */
