@@ -972,6 +972,74 @@
     updateMobileDonate();
   }
 
+  /* Transitions entre sections : liseré rouge/bleu/orange qui se dessine,
+     entrée de chaque section (titre, contenu, photos) et hero qui s'efface */
+  function setupSectionTransitions() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const sections = Array.from(document.querySelectorAll("main > section.section"));
+
+    sections.forEach((section, i) => {
+      // Liseré entre chaque section (la première suit déjà le bandeau tricolore du hero)
+      if (i > 0) {
+        const seam = document.createElement("div");
+        seam.className = "section-seam";
+        seam.setAttribute("aria-hidden", "true");
+        seam.innerHTML = '<span class="tri-red"></span><span class="tri-blue"></span><span class="tri-ochre"></span>';
+        section.before(seam);
+      }
+      section.classList.add("has-transition");
+    });
+
+    // Photos de la galerie : apparition en cascade
+    document.querySelectorAll(".gallery-item").forEach((item, i) => {
+      item.setAttribute("data-reveal", "");
+      item.style.setProperty("--reveal-delay", `${(i % 4) * 90}ms`);
+    });
+
+    const heroRule = document.querySelector(".hero-band .tricolor-rule");
+    const targets = [...document.querySelectorAll(".section-seam"), ...sections];
+    if (heroRule) targets.push(heroRule);
+
+    if (reduce || !("IntersectionObserver" in window)) {
+      targets.forEach((t) => t.classList.add("is-in"));
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.01, rootMargin: "0px 0px -12% 0px" }
+    );
+    targets.forEach((t) => io.observe(t));
+
+    // Hero : le contenu monte et s'efface doucement quand on descend
+    const hero = document.querySelector(".hero");
+    const heroContent = hero && hero.querySelector(".hero-content");
+    const heroBg = hero && hero.querySelector(".hero-bg");
+    if (!hero || !heroContent) return;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const h = hero.offsetHeight || 1;
+        const p = Math.min(Math.max(window.scrollY / h, 0), 1);
+        heroContent.style.transform = `translate3d(0, ${p * -60}px, 0)`;
+        heroContent.style.opacity = String(1 - p * 0.9);
+        if (heroBg) heroBg.style.transform = `scale(${1 + p * 0.08}) translate3d(0, ${p * 40}px, 0)`;
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   function setupScrollReveal() {
     const elements = document.querySelectorAll("[data-reveal]");
     if (!("IntersectionObserver" in window)) {
@@ -1074,6 +1142,7 @@
     setupModal();
     setupHeaderAndDrawer();
     setupMobileDonate();
+    setupSectionTransitions();
     setupScrollReveal();
   });
 })();
