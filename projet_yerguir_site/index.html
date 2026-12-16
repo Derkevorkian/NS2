@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="./assets/favicon-180.png" />
   <link rel="stylesheet" href="./fonts.css" />
 
-  <link rel="stylesheet" href="./styles.css?v=11" />
+  <link rel="stylesheet" href="./styles.css?v=12" />
 </head>
 <body>
   <!-- Grain texture overlay for editorial print depth -->
@@ -158,7 +158,7 @@
 
     <!-- Bandeau clair sous le Hero (repères clés) -->
     <div class="hero-band">
-      <div class="container">
+      <div class="container m-hide">
         <div class="hero-meta-strip" id="hero-meta-strip"></div>
       </div>
       <div class="tricolor-rule" aria-hidden="true">
@@ -181,12 +181,14 @@
         <div class="about-grid">
           <div class="about-story" data-reveal>
             <p class="lead-text" id="about-lead"></p>
-            <div class="prose-stack" id="about-paragraphs"></div>
+            <div class="about-more" data-m-more="Lire la suite">
+              <div class="prose-stack" id="about-paragraphs"></div>
 
-            <blockquote class="editorial-quote" id="about-quote">
-              <p id="about-quote-text"></p>
-              <footer id="about-quote-author"></footer>
-            </blockquote>
+              <blockquote class="editorial-quote" id="about-quote">
+                <p id="about-quote-text"></p>
+                <footer id="about-quote-author"></footer>
+              </blockquote>
+            </div>
           </div>
 
           <div class="about-visual-col" data-reveal>
@@ -210,7 +212,7 @@
               </figcaption>
             </figure>
 
-            <div class="heritage-card">
+            <div class="heritage-card m-hide">
               <img
                 id="badge-yerguir-img"
                 src="./assets/badge-yerguir.jpg"
@@ -248,7 +250,7 @@
             <h2 class="section-title" id="support-title"></h2>
             <p class="support-desc" id="support-desc"></p>
 
-            <div class="cerfa-box">
+            <div class="cerfa-box" data-m-more="Comment marche la déduction ?">
               <div class="cerfa-badge">66 % DÉDUCTIBLE</div>
               <p id="support-cerfa"></p>
             </div>
@@ -342,7 +344,7 @@
             <div class="teaser-copy" data-reveal>
               <div class="teaser-textbox">
                 <p class="lead-text" id="teaser-summary"></p>
-                <p class="teaser-placeholder-copy" id="teaser-details"></p>
+                <p class="teaser-placeholder-copy" id="teaser-details" data-m-more="En savoir plus"></p>
               </div>
 
               <div class="teaser-specs" id="teaser-highlights"></div>
@@ -369,7 +371,7 @@
                 </figcaption>
               </figure>
 
-              <div class="roadmap-box">
+              <div class="roadmap-box" data-m-more="Voir la feuille de route">
                 <span class="mono-tag">FEUILLE DE ROUTE PRÉVISIONNELLE</span>
                 <ol class="roadmap-list" id="teaser-roadmap"></ol>
               </div>
@@ -488,7 +490,7 @@
           </div>
         </div>
 
-        <div class="footer-nav-col">
+        <div class="footer-nav-col m-hide">
           <span class="mono-tag">NAVIGATION</span>
           <ul class="footer-links">
             <li><a href="#projet">Le Projet</a></li>
@@ -582,7 +584,7 @@
   </div>
 
   <!-- Central Data & Application Scripts -->
-  <script src="./data.js?v=11"></script>
-  <script src="./app.js?v=11"></script>
+  <script src="./data.js?v=12"></script>
+  <script src="./app.js?v=12"></script>
 </body>
 </html>
