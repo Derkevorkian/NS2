@@ -972,6 +972,91 @@
     updateMobileDonate();
   }
 
+  /* Passage d'une « page » à l'autre : chaque section reste collée quand on
+     arrive en bas, la suivante glisse par-dessus, l'ancienne recule et s'assombrit */
+  function setupPageStack() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const panels = [
+      document.querySelector("main > .hero"),
+      ...document.querySelectorAll("main > section.section"),
+      document.querySelector(".site-footer")
+    ].filter(Boolean);
+    if (panels.length < 2) return;
+
+    document.documentElement.classList.add("page-stack");
+    panels.forEach((panel, i) => {
+      panel.classList.add("stack-panel");
+      panel.style.zIndex = String(10 + i * 2);
+      if (i > 0) panel.classList.add("stack-incoming");
+      const veil = document.createElement("div");
+      veil.className = "stack-veil";
+      veil.setAttribute("aria-hidden", "true");
+      panel.appendChild(veil);
+    });
+    const band = document.querySelector(".hero-band");
+    if (band) band.style.zIndex = "11";
+
+    const measure = () => {
+      const vh = window.innerHeight;
+      panels.forEach((panel) => {
+        const h = panel.offsetHeight;
+        // La section reste collée dès que son bas touche le bas de l'écran
+        panel.style.top = `${Math.min(0, vh - h)}px`;
+        panel.style.setProperty("--stack-origin", `${Math.max(h - vh / 2, 0)}px`);
+      });
+    };
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      for (let i = 0; i < panels.length - 1; i++) {
+        const next = panels[i + 1];
+        const top = next.getBoundingClientRect().top;
+        // 0 quand la page suivante est encore sous l'écran, 1 quand elle le recouvre
+        const p = Math.min(Math.max(1 - top / vh, 0), 1);
+        const panel = panels[i];
+        if (p <= 0) {
+          if (panel.dataset.stackP !== "0") {
+            panel.style.transform = "";
+            panel.style.setProperty("--stack-veil", "0");
+            panel.dataset.stackP = "0";
+          }
+          continue;
+        }
+        panel.dataset.stackP = String(p);
+        panel.style.transform = `scale(${1 - p * 0.07})`;
+        panel.style.setProperty("--stack-veil", String(p * 0.55));
+      }
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    measure();
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => {
+      measure();
+      onScroll();
+    });
+    // Les images et textes chargés après coup changent les hauteurs
+    window.addEventListener("load", () => {
+      measure();
+      onScroll();
+    });
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(() => {
+        measure();
+        onScroll();
+      });
+      panels.forEach((panel) => ro.observe(panel));
+    }
+  }
+
   function setupScrollReveal() {
     const elements = document.querySelectorAll("[data-reveal]");
     if (!("IntersectionObserver" in window)) {
@@ -1074,6 +1159,7 @@
     setupModal();
     setupHeaderAndDrawer();
     setupMobileDonate();
+    setupPageStack();
     setupScrollReveal();
   });
 })();

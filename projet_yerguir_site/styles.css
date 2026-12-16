@@ -3319,3 +3319,51 @@ input, select, textarea {
     padding-top: 72px;
   }
 }
+
+/* ==========================================================================
+   PASSAGE D'UNE PAGE À L'AUTRE (sections empilées au défilement)
+   ========================================================================== */
+.page-stack .stack-panel {
+  position: sticky;
+  transform-origin: 50% var(--stack-origin, 50%);
+}
+.page-stack .hero.stack-panel {
+  position: sticky;
+}
+.page-stack .stack-incoming {
+  border-radius: 28px 28px 0 0;
+  overflow: clip;
+}
+.page-stack .hero-band {
+  position: relative;
+  border-radius: 28px 28px 0 0;
+  margin-top: -28px;
+  padding-top: 52px;
+}
+.page-stack .hero-band + .stack-panel {
+  border-radius: 0;
+}
+.stack-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: #1c1714;
+  opacity: var(--stack-veil, 0);
+}
+@media (min-width: 768px) {
+  .page-stack .stack-incoming,
+  .page-stack .hero-band {
+    border-radius: 40px 40px 0 0;
+  }
+  .page-stack .hero-band {
+    margin-top: -40px;
+    padding-top: 64px;
+  }
+}
+@media (max-width: 767px) {
+  .page-stack .hero-band {
+    padding-top: 28px;
+    padding-bottom: 0;
+  }
+}
