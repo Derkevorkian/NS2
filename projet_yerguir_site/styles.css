@@ -3197,3 +3197,125 @@ a, button {
 input, select, textarea {
   font-size: max(16px, 1em);
 }
+
+/* ==========================================================================
+   MOBILE AÉRÉ (téléphone uniquement, < 768 px) : même site, plus de respiration
+   ========================================================================== */
+.m-more-btn {
+  display: none;
+}
+@media (max-width: 767px) {
+  .m-hide {
+    display: none !important;
+  }
+  [data-m-more]:not(.is-open) {
+    display: none !important;
+  }
+  .m-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--crimson);
+    font: 600 0.95rem/1 var(--font-sans);
+  }
+
+  /* Respiration générale */
+  body {
+    line-height: 1.75;
+  }
+  .section {
+    padding: 96px 0;
+  }
+  .section-header,
+  .archives-head,
+  .gallery-section .container > div:first-child {
+    margin-bottom: 40px;
+  }
+  .section-title {
+    margin-bottom: 20px;
+    line-height: 1.15;
+  }
+  .section-intro,
+  .support-desc,
+  .teaser-subtitle {
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+  .lead-text {
+    font-size: 1.15rem;
+    line-height: 1.7;
+  }
+  .prose-stack p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 1.2em;
+  }
+
+  /* Hero : moins chargé */
+  .hero-subtitle {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+  .hero .eyebrow-pill {
+    margin-bottom: 14px;
+  }
+
+  /* Grilles empilées : plus d'espace entre les blocs */
+  .about-grid,
+  .support-layout,
+  .teaser-grid,
+  .teaser-copy,
+  .teaser-media-col,
+  .footer-grid {
+    gap: 48px !important;
+  }
+  .about-visual-col {
+    margin-top: 16px;
+  }
+  .stats-bar {
+    margin-top: 64px;
+    row-gap: 32px;
+  }
+  .pillars-grid {
+    margin-top: 56px;
+    gap: 24px;
+  }
+  .pillars-grid > * {
+    padding: 28px 24px;
+  }
+  .editorial-quote {
+    margin-top: 32px;
+  }
+
+  /* Cartes : plus de marge intérieure */
+  .donate-card,
+  .teaser-card {
+    padding: 28px 22px;
+  }
+  .teaser-textbox {
+    padding: 24px 20px;
+  }
+  .teaser-specs {
+    gap: 14px;
+  }
+
+  /* Galerie : une respiration entre les photos */
+  .gallery-grid {
+    column-gap: 14px;
+  }
+  .gallery-item {
+    margin-bottom: 14px;
+  }
+
+  /* Pied de page plus simple */
+  .site-footer {
+    padding-top: 72px;
+  }
+}

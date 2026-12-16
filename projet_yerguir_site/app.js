@@ -227,6 +227,24 @@
     setupTimelineControls();
     renderInstagramStrip();
     renderGallery();
+    setupMobileMore();
+  }
+
+  /* Mobile : contenus secondaires repliés derrière un bouton « Lire la suite » */
+  function setupMobileMore() {
+    document.querySelectorAll("[data-m-more]").forEach((el) => {
+      if (el.nextElementSibling && el.nextElementSibling.classList.contains("m-more-btn")) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "m-more-btn";
+      btn.setAttribute("aria-expanded", "false");
+      btn.innerHTML = `<span>${el.getAttribute("data-m-more") || "Lire la suite"}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+      btn.addEventListener("click", () => {
+        el.classList.add("is-open");
+        btn.remove();
+      });
+      el.after(btn);
+    });
   }
 
   /* ------------------------------------------------------------------------
