@@ -3432,3 +3432,18 @@ li,
 blockquote {
   text-wrap: pretty;
 }
+
+/* Logo Nor Seround noir sur fond transparent : plus de pastille blanche */
+.brand-org,
+.footer-supporter-logo {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.footer-supporter-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  padding: 0;
+}
