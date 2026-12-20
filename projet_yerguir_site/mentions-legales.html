@@ -33,16 +33,16 @@
     <article class="container legal-article">
       <span class="mono-tag accent-crimson">Informations légales</span>
       <h1 class="section-title">Mentions légales</h1>
-      <p class="legal-updated">Dernière mise à jour : 15 décembre 2026</p>
+      <p class="legal-updated">Dernière mise à jour : <span data-legal="updated">20 décembre 2026</span></p>
 
       <section>
         <h2>Éditeur du site</h2>
         <p>Le site du Projet Yerguir est édité par la <strong>FRA Nor Seround</strong>, association régie par la loi du 1<sup>er</sup> juillet 1901.</p>
         <ul>
-          <li>Siège social : <mark class="todo">[à compléter]</mark></li>
-          <li>Numéro RNA ou SIREN : <mark class="todo">[à compléter]</mark></li>
+          <li>Siège social : <span data-legal="publisher.address"><mark class="todo">[à compléter]</mark></span></li>
+          <li>Numéro RNA ou SIREN : <span data-legal="publisher.registration"><mark class="todo">[à compléter]</mark></span></li>
           <li>Adresse e-mail : <a href="mailto:contact@norseround.com">contact@norseround.com</a></li>
-          <li>Directeur ou directrice de la publication : <mark class="todo">[à compléter]</mark></li>
+          <li>Directeur ou directrice de la publication : <span data-legal="director"><mark class="todo">[à compléter]</mark></span></li>
         </ul>
       </section>
 
@@ -85,5 +85,18 @@
       <p class="footer-copy">&copy; 2026 Projet Yerguir</p>
     </div>
   </footer>
+
+  <!-- Les champs ci-dessus se remplissent depuis data.js → legal (une seule source à modifier) -->
+  <script src="./data.js?v=16"></script>
+  <script>
+    (function () {
+      var legal = window.PROJET_YERGUIR_DATA && window.PROJET_YERGUIR_DATA.legal;
+      if (!legal) return;
+      document.querySelectorAll("[data-legal]").forEach(function (el) {
+        var value = el.getAttribute("data-legal").split(".").reduce(function (o, k) { return o && o[k]; }, legal);
+        if (typeof value === "string" && value.trim()) el.textContent = value.trim();
+      });
+    })();
+  </script>
 </body>
 </html>

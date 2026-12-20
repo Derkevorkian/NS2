@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJET YERGIR / YERGUIR — FICHIER CENTRAL DE CONTENU (data.js)
+ * PROJET YERGUIR — FICHIER CENTRAL DE CONTENU (data.js)
  * ============================================================================
  * Modifiez uniquement ce fichier pour mettre à jour :
  *  - Les liens officiels (HelloAsso, Instagram, sites partenaires)
@@ -188,7 +188,7 @@ window.PROJET_YERGUIR_DATA = {
   },
 
   // ==========================================================================
-  // SECTION ÉVOLUTIVE : PROJET YERGIR 2027
+  // SECTION ÉVOLUTIVE : PROJET YERGUIR 2027
   // ==========================================================================
   edition2027: {
     badge: "À VENIR · ÉDITION 2027",
@@ -207,6 +207,13 @@ window.PROJET_YERGUIR_DATA = {
       { label: "Bénéficiaires", value: "Enfants & jeunesse locale / déplacée" },
       { label: "Ouverture des dons", value: "Campagne de dons 2027 à venir" }
     ],
+    // Bouton « Devenir bénévole » : ouvre un e-mail vers links.contactEmail
+    // avec l'objet ci-dessous. Laissez label à "" pour masquer le bouton.
+    volunteer: {
+      text: "Vous voulez encadrer les enfants en Arménie à l'été 2027 ? Faites-vous connaître dès maintenant.",
+      label: "Devenir bénévole",
+      subject: "Candidature Bénévole PY 2027"
+    },
     roadmap: [
       { step: "T4 2026", label: "Bilan des actions 2026 & évaluation des besoins locaux" },
       { step: "T1 2027", label: "Annonce officielle de la région & ouverture de la collecte" },
@@ -216,7 +223,7 @@ window.PROJET_YERGUIR_DATA = {
   },
 
   // ==========================================================================
-  // ARCHIVES : CONTINUITÉ DU PROJET YERGIR (2025 → 2001)
+  // ARCHIVES : CONTINUITÉ DU PROJET YERGUIR (2025 → 2001)
   // Catégories : "ete" | "hiver" | "rehabilitation"
   // Périodes : "recent" (2022+) | "historique" (avant 2022)
   // key: true → année clé, mise en valeur dans la frise (carte plus grande)
@@ -461,6 +468,29 @@ window.PROJET_YERGUIR_DATA = {
     { src: "./assets/galerie/galerie-22.jpg", alt: "Deux bénévoles devant l'école, 2017", w: 733, h: 1100 },
     { src: "./assets/galerie/galerie-23.jpg", alt: "L'équipe des premiers chantiers, 2009", w: 960, h: 638 }
   ],
+
+  // ==========================================================================
+  // MENTIONS LÉGALES (fenêtre du pied de page ET page mentions-legales.html)
+  // Un champ laissé à "" s'affiche « [à compléter] ».
+  // ==========================================================================
+  legal: {
+    updated: "20 décembre 2026",
+    publisher: {
+      name: "FRA Nor Seround",
+      status: "association régie par la loi du 1er juillet 1901",
+      address: "", // Siège social, ex. "12 rue …, 75000 Paris"
+      registration: "", // Numéro RNA (W…) ou SIREN
+      email: "contact@norseround.com"
+    },
+    director: "", // Directeur ou directrice de la publication (nom, qualité)
+    host: {
+      name: "GitHub, Inc. (service GitHub Pages)",
+      address: "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis",
+      url: "https://github.com"
+    },
+    privacy:
+      "Ce site ne contient ni formulaire, ni compte, ni mesure d'audience, ni traceur publicitaire. Le simulateur de don fonctionne entièrement dans votre navigateur. Les dons sont traités par la plateforme de paiement en ligne, qui transmet à l'association les seules données nécessaires au reçu fiscal. Pour exercer vos droits (accès, rectification, effacement), écrivez à l'adresse ci-dessus."
+  },
 
   footer: {
     legalNote:

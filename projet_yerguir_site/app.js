@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * PROJET YERGIR — LOGIQUE D'INTERFACE, PHOTOS RÉELLES & MODALE (app.js)
+ * PROJET YERGUIR — LOGIQUE D'INTERFACE, PHOTOS RÉELLES & MODALE (app.js)
  * ============================================================================
  */
 
@@ -219,6 +219,41 @@
     const hmLink = document.getElementById("footer-haiastan");
     if (hmLink) hmLink.href = data.links.haiastanMedia;
 
+    // E-mail de contact (pied de page)
+    const email = (data.links.contactEmail || "").trim();
+    const emailLink = document.getElementById("footer-email");
+    if (emailLink) {
+      if (email) {
+        emailLink.href = `mailto:${email}`;
+        emailLink.textContent = email;
+      } else {
+        emailLink.closest("li")?.remove();
+      }
+    }
+
+    // Bouton « Devenir bénévole » (PY 2027)
+    const vol = ed.volunteer || {};
+    const volBox = document.getElementById("volunteer-cta");
+    const volLink = document.getElementById("volunteer-link");
+    if (volBox && volLink) {
+      if (email && vol.label) {
+        setText("volunteer-text", vol.text);
+        setText("volunteer-label", vol.label);
+        volLink.href = `mailto:${email}?subject=${encodeURIComponent(vol.subject || "Candidature Bénévole PY 2027")}`;
+      } else {
+        volBox.remove();
+      }
+    }
+
+    // Année du copyright toujours à jour
+    setText("current-year", String(new Date().getFullYear()));
+
+    // Logos : pas d'icône d'image cassée si un fichier manque
+    ["header-logo", "hero-logo-badge", "badge-yerguir-img", "footer-primary-logo", "footer-org-logo", "header-org-logo"]
+      .forEach((id) => guardImage(document.getElementById(id)));
+
+    renderLegal();
+
     // HelloAsso Links
     configureHelloAssoLinks();
 
@@ -291,10 +326,15 @@
 
     if (heroAlt) heroBg.alt = heroAlt;
     heroBg.onerror = function () {
-      if (heroFallback && !heroBg.dataset.fallback) {
+      if (heroFallback && !heroBg.dataset.fallback && heroBg.getAttribute("src") !== heroFallback) {
         heroBg.dataset.fallback = "1";
         heroBg.alt = "Hauts plateaux d'Arménie et mont Ararat";
         heroBg.src = heroFallback;
+      } else {
+        // Plus aucune image : on la masque, le fond dégradé du Hero prend le relais
+        heroBg.onerror = null;
+        heroBg.hidden = true;
+        heroBg.closest(".hero-media")?.classList.add("is-image-missing");
       }
     };
     if (src && heroBg.getAttribute("src") !== src) heroBg.src = src;
@@ -793,18 +833,28 @@
       dialog.style.setProperty("--origin-y", `${Math.round(oy * 0.35)}px`);
     }
 
+    showModal(modal);
+  }
+
+  /* Ouverture / fermeture communes aux modales (archives, mentions légales) */
+  let currentModal = null;
+
+  function showModal(modal) {
+    if (currentModal && currentModal !== modal) closeModal(true);
     lastFocus = document.activeElement;
+    currentModal = modal;
     modal.hidden = false;
     modal.classList.remove("is-closing");
     requestAnimationFrame(() => modal.classList.add("is-open"));
     document.body.classList.add("no-scroll");
-    dialog?.scrollTo(0, 0);
-    document.getElementById("modal-close")?.focus({ preventScroll: true });
+    modal.querySelector(".modal-dialog")?.scrollTo(0, 0);
+    modal.querySelector(".modal-close")?.focus({ preventScroll: true });
   }
 
-  function closeArchiveModal() {
-    const modal = document.getElementById("archive-modal");
+  function closeModal(immediate) {
+    const modal = currentModal;
     if (!modal || modal.hidden) return;
+    currentModal = null;
     modal.classList.remove("is-open");
     modal.classList.add("is-closing");
     const done = () => {
@@ -813,20 +863,33 @@
       document.body.classList.remove("no-scroll");
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     };
-    if (prefersReducedMotion()) done();
+    if (immediate || prefersReducedMotion()) done();
     else setTimeout(done, 260);
   }
 
   function setupModal() {
-    const modal = document.getElementById("archive-modal");
-    const closeBtn = document.getElementById("modal-close");
-
-    closeBtn?.addEventListener("click", closeArchiveModal);
-    modal?.addEventListener("click", (e) => {
-      if (e.target === modal) closeArchiveModal();
+    document.querySelectorAll(".modal-backdrop").forEach((modal) => {
+      modal.querySelector(".modal-close")?.addEventListener("click", () => closeModal());
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
     });
+
+    // Lien « Mentions légales » : fenêtre sur la page, la page dédiée reste
+    // accessible sans JavaScript et pour les moteurs de recherche.
+    const legalLink = document.getElementById("legal-open");
+    const legalModal = document.getElementById("legal-modal");
+    if (legalLink && legalModal) {
+      legalLink.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        e.preventDefault();
+        showModal(legalModal);
+      });
+    }
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeArchiveModal();
+      const modal = currentModal;
+      if (e.key === "Escape" && modal) closeModal();
       // Garde le focus dans la modale
       if (e.key === "Tab" && modal && !modal.hidden) {
         const focusables = modal.querySelectorAll("button, [href], [tabindex]:not([tabindex='-1'])");
@@ -1022,6 +1085,87 @@
   }
 
   /* ------------------------------------------------------------------------
+     MENTIONS LÉGALES (data.js → legal)
+     ------------------------------------------------------------------------ */
+  function legalValue(value) {
+    const v = typeof value === "string" ? value.trim() : "";
+    return v ? escapeHtml(v) : '<span class="legal-todo">[à compléter]</span>';
+  }
+
+  function renderLegal() {
+    const box = document.getElementById("legal-modal-content");
+    const legal = data.legal;
+    if (!box || !legal) return;
+    const pub = legal.publisher || {};
+    const host = legal.host || {};
+    const mail = (pub.email || data.links.contactEmail || "").trim();
+    const hostUrl = /^https:\/\//i.test(host.url || "") ? host.url : "";
+    box.innerHTML = `
+      ${legal.updated ? `<p class="legal-updated">Dernière mise à jour : ${escapeHtml(legal.updated)}</p>` : ""}
+      <h4>Association éditrice</h4>
+      <ul>
+        <li><strong>${legalValue(pub.name)}</strong>${pub.status ? `, ${escapeHtml(pub.status)}` : ""}</li>
+        <li>Siège social : ${legalValue(pub.address)}</li>
+        <li>Numéro RNA ou SIREN : ${legalValue(pub.registration)}</li>
+        <li>E-mail : ${mail ? `<a href="mailto:${escapeHtml(mail)}">${escapeHtml(mail)}</a>` : legalValue("")}</li>
+      </ul>
+      <h4>Responsable de la publication</h4>
+      <p>${legalValue(legal.director)}</p>
+      <h4>Hébergeur</h4>
+      <p>${legalValue(host.name)}${host.address ? `, ${escapeHtml(host.address)}` : ""}${
+        hostUrl ? ` — <a href="${escapeHtml(hostUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(hostUrl.replace(/^https:\/\//, ""))}</a>` : ""
+      }</p>
+      <h4>Données personnelles</h4>
+      <p>${legalValue(legal.privacy)}</p>`;
+  }
+
+  /* Image qui ne charge pas : on la masque plutôt que d'afficher l'icône cassée */
+  function guardImage(img) {
+    if (!img) return;
+    const hide = () => {
+      img.classList.add("is-img-missing");
+      img.closest(".brand-emblem-wrap, .hero-logo-lockup, .brand-org")?.classList.add("is-img-missing");
+    };
+    img.addEventListener("error", hide);
+    if (img.complete && img.getAttribute("src") && img.naturalWidth === 0) hide();
+  }
+
+  /* ------------------------------------------------------------------------
+     SCROLLSPY : lien du menu de la section visible mis en évidence
+     ------------------------------------------------------------------------ */
+  function setupScrollSpy() {
+    if (!("IntersectionObserver" in window)) return;
+    const links = document.querySelectorAll(".main-nav .nav-link, .mobile-nav-links .mobile-link");
+    const ids = [...new Set([...links].map((a) => a.getAttribute("href")).filter((h) => /^#[\w-]+$/.test(h)))];
+    const sections = ids.map((h) => document.querySelector(h)).filter(Boolean);
+    if (!sections.length) return;
+
+    const visible = new Set();
+    const setActive = (id) => {
+      links.forEach((a) => {
+        const on = id !== null && a.getAttribute("href") === `#${id}`;
+        a.classList.toggle("is-active", on);
+        if (on) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    };
+
+    // Une section est « active » quand elle traverse le milieu de l'écran
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        });
+        const current = sections.find((sec) => visible.has(sec));
+        setActive(current ? current.id : null);
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  }
+
+  /* ------------------------------------------------------------------------
      7. HELPERS
      ------------------------------------------------------------------------ */
   function setText(idOrSelector, value, isSelector) {
@@ -1100,6 +1244,7 @@
     setupArchiveFilters();
     setupModal();
     setupHeaderAndDrawer();
+    setupScrollSpy();
     setupMobileDonate();
     setupScrollReveal();
   });
