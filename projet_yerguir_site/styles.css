@@ -205,8 +205,10 @@
 }
 
 [data-accent="orange"] {
-  --crimson: #d0660a;
-  --crimson-hover: #b05506;
+  /* Orange brûlé : texte blanc lisible sur les boutons (contraste 4,9:1,
+     norme WCAG AA ≥ 4,5:1). L'ancien #d0660a n'atteignait que 3,8:1. */
+  --crimson: #b45607;
+  --crimson-hover: #9a4a06;
   --crimson-tint: #fff0df;
   --ochre: #e8801f;
   --ochre-soft: #f5a04a;
@@ -3318,4 +3320,115 @@ input, select, textarea {
   .site-footer {
     padding-top: 72px;
   }
+}
+
+
+/* ==========================================================================
+   ACCESSIBILITÉ & CONFORT (règles du guide UI/UX Pro Max)
+   Contraste ≥ 4,5:1, zones tactiles ≥ 44 px, focus visible, navigation
+   clavier, chiffres alignés, titres équilibrés.
+   ========================================================================== */
+
+/* Lien d'évitement : visible seulement au clavier */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--ease);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: none;
+  outline: 3px solid var(--ochre);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Anneau de focus plus épais, clair sur les fonds sombres */
+:focus-visible {
+  outline-width: 3px;
+}
+
+.hero :focus-visible,
+.support-section :focus-visible {
+  outline-color: #ffb066;
+}
+
+/* Contraste des accents orange sur fond clair */
+[data-accent="orange"] .stat-item:nth-child(even) .stat-value,
+[data-accent="orange"] .pillar-index {
+  color: var(--ochre-ink);
+}
+
+/* Zones tactiles d'au moins 44 px */
+.nav-link,
+.footer-links a,
+.footer-legal-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.filter-btn,
+.archive-open-btn,
+.m-more-btn {
+  min-height: 44px;
+}
+
+.brand-org {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Pas de délai de 300 ms au toucher */
+a,
+button,
+input,
+label,
+[role="radio"] {
+  touch-action: manipulation;
+}
+
+/* Barre de don mobile : hors du parcours clavier quand elle est cachée */
+.mobile-donate {
+  visibility: hidden;
+  transition: transform 0.4s var(--ease), visibility 0s linear 0.4s;
+}
+
+.mobile-donate.is-visible {
+  visibility: visible;
+  transition: transform 0.4s var(--ease), visibility 0s;
+}
+
+/* Chiffres alignés dans le simulateur et les chiffres clés */
+.result-cell dd,
+.amount-card,
+.stat-value,
+.custom-amount-field input {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Titres sans mot orphelin, paragraphes mieux répartis */
+h1,
+h2,
+h3,
+.section-title {
+  text-wrap: balance;
+}
+
+p,
+li,
+blockquote {
+  text-wrap: pretty;
 }
