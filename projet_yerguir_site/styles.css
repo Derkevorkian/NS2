@@ -3447,3 +3447,108 @@ blockquote {
   object-fit: contain;
   padding: 0;
 }
+
+/* ==========================================================================
+   FINITIONS AVANT MISE EN LIGNE
+   ========================================================================== */
+
+/* Hero : si la photo ne charge pas, un fond chaud remplace l'image (pas d'icône cassée) */
+.hero-media {
+  background: linear-gradient(160deg, #e9c9a0 0%, #c98a4f 45%, #5a3a24 100%);
+}
+
+/* Scrollspy : lien de la section visible (couleur seule, sans surlignage) */
+.nav-link.is-active {
+  color: var(--crimson);
+  font-weight: 600;
+}
+
+.mobile-link.is-active {
+  color: var(--crimson);
+}
+
+/* PY 2027 : appel aux bénévoles */
+.volunteer-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.volunteer-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+/* Modale des mentions légales (même style que la modale des archives) */
+.legal-dialog {
+  max-width: 640px;
+}
+
+.legal-modal-body {
+  padding-top: 28px;
+}
+
+.legal-modal-body .modal-title {
+  margin-right: 48px;
+}
+
+.legal-modal-content .legal-updated {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.legal-modal-content h4 {
+  margin: 20px 0 6px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.legal-modal-content p,
+.legal-modal-content ul {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.legal-modal-content ul {
+  padding-left: 1.1em;
+}
+
+.legal-modal-content a,
+.legal-modal-more a {
+  color: var(--crimson);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-todo,
+.legal-article .legal-todo {
+  color: var(--crimson);
+  font-weight: 600;
+}
+
+.legal-modal-more {
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* Logo introuvable : masqué proprement */
+.is-img-missing {
+  display: none !important;
+}

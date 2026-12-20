@@ -10,15 +10,59 @@
     content="Projet Yerguir : programme humanitaire et de solidarité en Arménie depuis 2001. Découvrez notre mission, soutenez nos actions, explorez nos archives et préparez l'édition 2027."
   />
 
+  <link rel="canonical" href="https://derkevorkian.github.io/NS2/projet_yerguir_site/" />
+
+  <!-- Partage sur les réseaux (Open Graph, X/Twitter). Adresses absolues obligatoires :
+       à changer si le site passe sur son propre nom de domaine. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Projet Yerguir" />
+  <meta property="og:title" content="Projet Yerguir — Solidarité &amp; Jeunesse en Arménie" />
+  <meta property="og:description" content="Programme humanitaire et de solidarité en Arménie depuis 2001 : camps d'été pour les enfants, aide hivernale aux familles, avec le soutien de la FRA Nor Seround." />
+  <meta property="og:url" content="https://derkevorkian.github.io/NS2/projet_yerguir_site/" />
+  <meta property="og:image" content="https://derkevorkian.github.io/NS2/projet_yerguir_site/assets/hero-ararat.jpg" />
+  <meta property="og:image:width" content="1376" />
+  <meta property="og:image:height" content="768" />
+  <meta property="og:image:alt" content="Le mont Ararat sous un ciel lumineux" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Projet Yerguir — Solidarité &amp; Jeunesse en Arménie" />
+  <meta name="twitter:description" content="Programme humanitaire et de solidarité en Arménie depuis 2001, avec le soutien de la FRA Nor Seround." />
+  <meta name="twitter:image" content="https://derkevorkian.github.io/NS2/projet_yerguir_site/assets/hero-ararat.jpg" />
+
+  <!-- Données structurées pour les moteurs de recherche (schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "Projet Yerguir",
+    "alternateName": ["PY", "Երկիր Ծրագիր"],
+    "url": "https://derkevorkian.github.io/NS2/projet_yerguir_site/",
+    "logo": "https://derkevorkian.github.io/NS2/projet_yerguir_site/assets/badge-yerguir.jpg",
+    "image": "https://derkevorkian.github.io/NS2/projet_yerguir_site/assets/hero-ararat.jpg",
+    "description": "Programme humanitaire et de solidarité en Arménie depuis 2001 : camps d'été (Jampars) pour les enfants, aide hivernale aux familles et lien entre la jeunesse de la diaspora et celle d'Arménie.",
+    "foundingDate": "2001",
+    "email": "contact@norseround.com",
+    "areaServed": { "@type": "Country", "name": "Arménie" },
+    "sameAs": ["https://www.instagram.com/projetyerguir/"],
+    "parentOrganization": {
+      "@type": "NGO",
+      "name": "FRA Nor Seround",
+      "url": "https://norseround.com/",
+      "sameAs": ["https://www.instagram.com/franorseround/"]
+    }
+  }
+  </script>
+
   <!-- Typographie : Fraunces (titres) + Inter (texte) + Noto Sans Armenian, hébergées sur le site -->
   <link rel="icon" href="./favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicon-192.png" />
+  <link rel="icon" type="image/jpeg" href="./assets/badge-yerguir.jpg" />
   <link rel="apple-touch-icon" href="./assets/favicon-180.png" />
   <link rel="stylesheet" href="./fonts.css" />
 
   <link rel="preload" as="image" href="./assets/hero-ararat.jpg" fetchpriority="high" />
-  <link rel="stylesheet" href="./styles.css?v=13" />
+  <link rel="stylesheet" href="./styles.css?v=16" />
 </head>
 <body>
   <a href="#contenu" class="skip-link">Aller au contenu</a>
@@ -179,7 +223,7 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- 2. SECTION "QU'EST-CE QUE LE PROJET YERGIR ?"                     -->
+    <!-- 2. SECTION "QU'EST-CE QUE LE PROJET YERGUIR ?"                    -->
     <!-- =================================================================== -->
     <section class="section section-paper" id="projet" aria-labelledby="about-title">
       <div class="container">
@@ -335,7 +379,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 4. SECTION "PROJET YERGIR 2027" (ÉDITION À VENIR / ESPACE ÉVOLUTIF) -->
+    <!-- 4. SECTION "PROJET YERGUIR 2027" (ÉDITION À VENIR / ESPACE ÉVOLUTIF) -->
     <!-- =================================================================== -->
     <section class="section section-cream teaser-section" id="py-2027" aria-labelledby="teaser-title">
       <div class="container">
@@ -360,6 +404,16 @@
               </div>
 
               <div class="teaser-specs" id="teaser-highlights"></div>
+
+              <div class="volunteer-cta" id="volunteer-cta">
+                <p class="volunteer-text" id="volunteer-text">Vous voulez encadrer les enfants en Arménie à l'été 2027 ? Faites-vous connaître dès maintenant.</p>
+                <a href="mailto:contact@norseround.com?subject=Candidature%20B%C3%A9n%C3%A9vole%20PY%202027" class="btn btn-outline-dark btn-lg" id="volunteer-link">
+                  <span id="volunteer-label">Devenir bénévole</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 6h16v12H4z" /><path d="M4 7l8 6 8-6" />
+                  </svg>
+                </a>
+              </div>
             </div>
 
             <div class="teaser-media-col" data-reveal>
@@ -521,6 +575,11 @@
           <span class="mono-tag">RÉSEAUX &amp; MÉDIAS</span>
           <ul class="footer-links">
             <li>
+              <a id="footer-email" href="mailto:contact@norseround.com">
+                contact@norseround.com
+              </a>
+            </li>
+            <li>
               <a id="footer-ig-py" href="#" target="_blank" rel="noopener noreferrer">
                 Instagram · @projetyerguir
               </a>
@@ -555,7 +614,7 @@
       <div class="footer-bottom">
         <p class="footer-legal" id="footer-legal"></p>
         <nav class="footer-legal-links" aria-label="Informations légales">
-          <a href="./mentions-legales.html">Mentions légales</a>
+          <a href="./mentions-legales.html" id="legal-open" aria-haspopup="dialog">Mentions légales</a>
           <a href="./confidentialite.html">Confidentialité</a>
           <a href="./cookies.html">Cookies</a>
         </nav>
@@ -599,8 +658,27 @@
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- MODALE MENTIONS LÉGALES (contenu : data.js → legal)                   -->
+  <!-- ===================================================================== -->
+  <div class="modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" hidden>
+    <div class="modal-dialog legal-dialog">
+      <button type="button" class="modal-close" aria-label="Fermer la fenêtre">&times;</button>
+      <div class="modal-body legal-modal-body">
+        <span class="mono-tag accent-crimson">INFORMATIONS LÉGALES</span>
+        <h3 class="modal-title" id="legal-modal-title">Mentions légales</h3>
+        <div class="legal-modal-content" id="legal-modal-content"></div>
+        <p class="legal-modal-more">
+          <a href="./mentions-legales.html">Page complète</a> ·
+          <a href="./confidentialite.html">Confidentialité</a> ·
+          <a href="./cookies.html">Cookies</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
   <!-- Central Data & Application Scripts -->
-  <script src="./data.js?v=13"></script>
-  <script src="./app.js?v=13"></script>
+  <script src="./data.js?v=16"></script>
+  <script src="./app.js?v=16"></script>
 </body>
 </html>
