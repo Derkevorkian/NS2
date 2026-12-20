@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#f7f1e6" />
+  <meta name="theme-color" content="#fbfaf7" />
   <title>Projet Yerguir — Solidarité &amp; Jeunesse en Arménie</title>
   <meta
     name="description"
@@ -17,9 +17,12 @@
   <link rel="apple-touch-icon" href="./assets/favicon-180.png" />
   <link rel="stylesheet" href="./fonts.css" />
 
-  <link rel="stylesheet" href="./styles.css?v=12" />
+  <link rel="preload" as="image" href="./assets/hero-ararat.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="./styles.css?v=13" />
 </head>
 <body>
+  <a href="#contenu" class="skip-link">Aller au contenu</a>
+
   <!-- Grain texture overlay for editorial print depth -->
   <div class="film-grain" aria-hidden="true"></div>
 
@@ -33,9 +36,11 @@
           <span class="brand-emblem-wrap">
             <img
               id="header-logo"
-              src="./assets/badge-yerguir.jpg"
+              src="./assets/badge-yerguir-240.jpg"
               alt="Logo Projet Yerguir"
               class="brand-emblem"
+              width="32"
+              height="32"
             />
           </span>
           <span class="brand-text">
@@ -43,7 +48,7 @@
           </span>
         </a>
         <a href="https://norseround.com/" class="brand-org" id="header-org-link" target="_blank" rel="noopener noreferrer" aria-label="FRA Nor Seround (nouvel onglet)">
-          <img src="./assets/logo-nor-seround.jpg" id="header-org-logo" alt="Logo FRA Nor Seround" width="32" height="32" />
+          <img src="./assets/logo-nor-seround.png" id="header-org-logo" alt="Logo FRA Nor Seround" width="32" height="32" />
         </a>
       </div>
 
@@ -101,7 +106,7 @@
     </div>
   </div>
 
-  <main>
+  <main id="contenu" tabindex="-1">
     <!-- =================================================================== -->
     <!-- HERO SECTION                                                        -->
     <!-- =================================================================== -->
@@ -109,9 +114,12 @@
       <div class="hero-media">
         <img
           id="hero-bg-img"
-          src="./assets/hero-tatik-papik.jpg"
-          alt="Le monument « Nous sommes nos montagnes » (Tatik-Papik) en Artsakh, sous un ciel lumineux"
+          src="./assets/hero-ararat.jpg"
+          alt="Le mont Ararat sous un ciel lumineux"
           class="hero-bg"
+          width="1376"
+          height="768"
+          decoding="async"
           fetchpriority="high"
         />
         <div class="hero-scrim" aria-hidden="true"></div>
@@ -122,9 +130,11 @@
           <div class="hero-logo-lockup">
             <img
               id="hero-logo-badge"
-              src="./assets/badge-yerguir.jpg"
+              src="./assets/badge-yerguir-240.jpg"
               alt="Emblème officiel Projet Yerguir"
               class="hero-logo-img"
+              width="60"
+              height="60"
             />
           </div>
           <span class="eyebrow-pill" id="hero-eyebrow">PROGRAMME HUMANITAIRE · DEPUIS 2001</span>
@@ -215,9 +225,11 @@
             <div class="heritage-card m-hide">
               <img
                 id="badge-yerguir-img"
-                src="./assets/badge-yerguir.jpg"
+                src="./assets/badge-yerguir-240.jpg"
                 alt="Identité officielle Projet Yerguir"
                 class="heritage-badge-img"
+                width="112"
+                height="112"
                 loading="lazy"
               />
               <div class="heritage-card-body">
@@ -451,10 +463,10 @@
   </main>
 
   <!-- Barre de don fixe sur mobile -->
-  <div class="mobile-donate" id="mobile-donate">
+  <aside class="mobile-donate" id="mobile-donate" aria-label="Faire un don">
     <span class="mobile-donate-text">66 % déductible · <strong>Faire un don</strong></span>
     <a href="#soutenir" class="btn btn-primary btn-sm">Je donne</a>
-  </div>
+  </aside>
 
   <!-- ===================================================================== -->
   <!-- 6. FOOTER (Projet Yerguir en principal, Nor Seround en soutien discret) -->
@@ -466,9 +478,11 @@
           <div class="footer-brand">
             <img
               id="footer-primary-logo"
-              src="./assets/badge-yerguir.jpg"
+              src="./assets/badge-yerguir-240.jpg"
               alt="Logo Projet Yerguir"
               class="footer-logo-yerguir"
+              width="56"
+              height="56"
               loading="lazy"
             />
             <div>
@@ -481,9 +495,11 @@
           <div class="footer-supporter">
             <img
               id="footer-org-logo"
-              src="./assets/logo-nor-seround.jpg"
+              src="./assets/logo-nor-seround.png"
               alt="Sceau FRA Nor Seround"
               class="footer-supporter-logo"
+              width="28"
+              height="28"
               loading="lazy"
             />
             <span>Porté avec le soutien de la <strong>FRA Nor Seround</strong></span>
@@ -584,7 +600,7 @@
   </div>
 
   <!-- Central Data & Application Scripts -->
-  <script src="./data.js?v=12"></script>
-  <script src="./app.js?v=12"></script>
+  <script src="./data.js?v=13"></script>
+  <script src="./app.js?v=13"></script>
 </body>
 </html>

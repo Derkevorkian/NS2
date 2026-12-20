@@ -49,9 +49,9 @@ window.PROJET_YERGUIR_DATA = {
 
   assets: {
     // Identité principale Projet Yerguir (utilisée dans Header, Hero, Présentation, Footer)
-    logoPrimary: "./assets/badge-yerguir.jpg",
+    logoPrimary: "./assets/badge-yerguir-240.jpg",
     // Emblème discret de l'organisation porteuse (Footer)
-    logoOrganization: "./assets/logo-nor-seround.jpg",
+    logoOrganization: "./assets/logo-nor-seround.png",
     // Photo du Hero : le mont Ararat (choix d'Ari, pas de photo d'enfants ici).
     heroBg: "./assets/hero-ararat.jpg",
     heroFallback: "./assets/hero-ararat.jpg",

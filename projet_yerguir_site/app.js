@@ -241,6 +241,10 @@
       btn.innerHTML = `<span>${el.getAttribute("data-m-more") || "Lire la suite"}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
       btn.addEventListener("click", () => {
         el.classList.add("is-open");
+        // Le bouton disparaît : on place le focus sur le texte déplié
+        // pour que la navigation au clavier ne reparte pas du début.
+        el.setAttribute("tabindex", "-1");
+        el.focus({ preventScroll: true });
         btn.remove();
       });
       el.after(btn);
@@ -269,7 +273,7 @@
           const target = document.getElementById("soutenir");
           if (target) {
             e.preventDefault();
-            target.scrollIntoView({ behavior: "smooth" });
+            target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
             history.replaceState(null, "", "#helloasso");
           }
         });
@@ -932,19 +936,42 @@
       { passive: true }
     );
 
-    function setDrawer(open) {
+    // Menu fermé : retiré du parcours clavier et des lecteurs d'écran
+    if (drawer) drawer.inert = true;
+
+    function setDrawer(open, restoreFocus = true) {
       if (!drawer || !toggle) return;
       drawer.classList.toggle("is-open", open);
       drawer.setAttribute("aria-hidden", open ? "false" : "true");
+      drawer.inert = !open;
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       document.body.classList.toggle("no-scroll", open);
+      if (open) closeBtn?.focus({ preventScroll: true });
+      else if (restoreFocus) toggle.focus({ preventScroll: true });
     }
 
     toggle?.addEventListener("click", () => setDrawer(true));
     closeBtn?.addEventListener("click", () => setDrawer(false));
+    document.addEventListener("keydown", (e) => {
+      if (!drawer || !drawer.classList.contains("is-open")) return;
+      if (e.key === "Escape") setDrawer(false);
+      // Garde le focus dans le menu tant qu'il est ouvert
+      if (e.key === "Tab") {
+        const items = drawer.querySelectorAll("a[href], button");
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
 
     drawer?.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setDrawer(false));
+      link.addEventListener("click", () => setDrawer(false, false));
     });
   }
 
